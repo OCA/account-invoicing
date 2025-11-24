@@ -198,7 +198,8 @@ class TestPickingInvoicing(TestPickingInvoicingCommon):
                 "compute_price": "fixed",
                 "fixed_price": 1234.0,
                 "applied_on": "0_product_variant",
-                "product_id": cls.product_price_test.id,
+                "product_id": product_price_test.id,
+                "pricelist_id": cls.price_list.id,
             }
         )
         # Data has duplicate line with 2 Prices for same Partner,
@@ -878,6 +879,7 @@ class TestPickingInvoicing(TestPickingInvoicingCommon):
                 "product_uom": self.product_price_test.uom_id.id,
             }
         )
+        picking.partner_id.property_product_pricelist = self.price_list
         self.picking_move_state(picking)
         self.assertEqual(picking.state, "done")
         invoice = self.create_invoice_wizard(picking)
