@@ -1,31 +1,29 @@
 # Copyright 2024 ForgeFlow (http://www.forgeflow.com)
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html).
-from odoo.tests.common import TransactionCase, tagged
+from odoo import Command
+from odoo.tests.common import tagged
+
+from odoo.addons.base.tests.common import BaseCommon
 
 
 @tagged("post_install", "-at_install")
-class TestSaleCreditNoteReversal(TransactionCase):
+class TestSaleCreditNoteReversal(BaseCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.partner = cls.env["res.partner"].create({"name": "Test"})
-        cls.product = cls.env["product.product"].create(
-            {"name": "test_product", "type": "consu"}
-        )
+        cls.product = cls.env["product.product"].create({"name": "test_product"})
         cls.order = cls.env["sale.order"].create(
             {
                 "partner_id": cls.partner.id,
                 "order_line": [
-                    (
-                        0,
-                        0,
+                    Command.create(
                         {
                             "name": cls.product.name,
                             "product_id": cls.product.id,
                             "product_uom_qty": 5,
-                            "product_uom": cls.product.uom_id.id,
+                            "product_uom_id": cls.product.uom_id.id,
                             "price_unit": 1000.00,
-                        },
+                        }
                     ),
                 ],
             }
