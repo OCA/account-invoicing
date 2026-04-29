@@ -11,7 +11,6 @@ class AccountMove(models.Model):
     # Column Section
     supplier_partner_id = fields.Many2one(
         comodel_name="res.partner",
-        string="Supplier Partner",
         compute="_compute_supplier_partner_id",
     )
 

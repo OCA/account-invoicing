@@ -16,7 +16,7 @@ class WizardUpdateInvoiceSupplierinfoLine(models.TransientModel):
         ondelete="cascade",
     )
 
-    product_id = fields.Many2one("product.product", string="Product")
+    product_id = fields.Many2one("product.product")
 
     product_uom_id = fields.Many2one("uom.uom", related="product_id.uom_id")
 
@@ -144,5 +144,5 @@ class WizardUpdateInvoiceSupplierinfoLine(models.TransientModel):
             "discount": self.new_discount,
         }
         if self.new_uom_id:
-            res["product_uom"] = self.new_uom_id.id
+            res["product_uom_id"] = self.new_uom_id.id
         return res
