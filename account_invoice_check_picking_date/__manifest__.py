@@ -16,5 +16,6 @@
     "data": [
         "security/ir.model.access.csv",
         "wizards/invoice_stock_picking_date_wiz.xml",
+        "wizards/res_config_settings_views.xml",
     ],
 }

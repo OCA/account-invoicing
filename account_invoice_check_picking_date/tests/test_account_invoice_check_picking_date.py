@@ -6,6 +6,8 @@ from unittest.mock import patch
 from freezegun import freeze_time
 
 from odoo import Command
+from odoo.exceptions import AccessError
+from odoo.tests import new_test_user
 
 from odoo.addons.base.tests.common import BaseCommon
 
@@ -63,6 +65,12 @@ class TestAccountInvoiceCheckPickingDate(BaseCommon):
                     )
                 ],
             }
+        )
+        cls.invoice_user = new_test_user(
+            cls.env, login="invoice_user", groups="account.group_account_invoice"
+        )
+        cls.account_manager = new_test_user(
+            cls.env, login="account_manager", groups="account.group_account_manager"
         )
 
     def _enable_picking_date_check(self, moves):
@@ -139,6 +147,22 @@ class TestAccountInvoiceCheckPickingDate(BaseCommon):
             self.assertTrue(max_date)
             self.assertTrue(match_stock_move_dates.return_value)
 
+    def test_match_dates_by_day(self):
+        same_month = datetime(2025, 2, 15, 10, 0)
+        same_day = datetime(2025, 2, 1, 10, 0)
+        self.assertTrue(
+            self.invoice._match_invoice_and_stock_move_dates(same_month, same_month)
+        )
+        self.env["ir.config_parameter"].sudo().set_param(
+            "account_invoice_check_picking_date.accounting_date_comparison", True
+        )
+        self.assertFalse(
+            self.invoice._match_invoice_and_stock_move_dates(same_month, same_month)
+        )
+        self.assertTrue(
+            self.invoice._match_invoice_and_stock_move_dates(same_day, same_day)
+        )
+
     def test_min_max_stock_move_dates(self):
         location = self.env.ref("stock.stock_location_suppliers")
         location_dest = self.env.ref("stock.stock_location_stock")
@@ -190,3 +214,37 @@ class TestAccountInvoiceCheckPickingDate(BaseCommon):
 
     def test_is_test_enabled(self):
         self.assertTrue(self.env["account.move"]._is_test_enabled())
+
+    def _get_mismatch_wizard(self, user):
+        self._enable_picking_date_check(self.picking.move_ids)
+        self.picking.action_confirm()
+        self.picking.action_assign()
+        self.picking.button_validate()
+        wizard_action = self.invoice.with_user(user).action_post()
+        self.assertEqual(wizard_action["res_model"], "invoice.picking.date.check.wiz")
+        return (
+            self.env["invoice.picking.date.check.wiz"]
+            .with_user(user)
+            .browse(wizard_action["res_id"])
+        )
+
+    def test_continue_denied_to_invoice_user(self):
+        wizard = self._get_mismatch_wizard(self.invoice_user)
+        with self.assertRaises(AccessError):
+            wizard.button_continue()
+        self.assertEqual(self.invoice.state, "draft")
+
+    def test_skip_context_ignored_for_invoice_user(self):
+        self._get_mismatch_wizard(self.invoice_user)
+        wizard_action = (
+            self.invoice.with_user(self.invoice_user)
+            .with_context(skip_account_invoice_check_picking_date=True)
+            .action_post()
+        )
+        self.assertEqual(self.invoice.state, "draft")
+        self.assertEqual(wizard_action["res_model"], "invoice.picking.date.check.wiz")
+
+    def test_continue_allowed_to_account_manager(self):
+        wizard = self._get_mismatch_wizard(self.account_manager)
+        wizard.button_continue()
+        self.assertEqual(self.invoice.state, "posted")

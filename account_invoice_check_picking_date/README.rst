@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ==================================
 Account Invoice Check Picking Date
 ==================================
@@ -17,7 +13,7 @@ Account Invoice Check Picking Date
 .. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Faccount--invoicing-lightgray.png?logo=github
@@ -57,6 +53,14 @@ Usage
 6. Press the button *Create Bill* to create the vendor bill.
 7. Set accounting date with other month date
 8. Press the button *Confirm* to view warning message.
+
+Comparison by date (by day)
+---------------------------
+
+1. Go to *Settings > Invoicing > Customer Invoices*
+2. Check option *Accounting Date Comparison*
+3. When making comparisons between the accounting date and picking, the
+   day will be taken into account.
 
 Bug Tracker
 ===========
