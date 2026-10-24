@@ -14,7 +14,7 @@
                     class="oe_stat_button"
                     name="%(product_form_account_move_line_link.action_account_move_line_product_product_tree)d"
                     type="action"
-                    icon="fa-list"
+                    icon="format_list_bulleted"
                     groups="account.group_account_invoice"
                 >
                     <field
