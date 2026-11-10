@@ -4,7 +4,7 @@
 
 {
     "name": "Enqueue account invoice validation",
-    "version": "16.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Accounting",
     "license": "AGPL-3",
     "author": "Tecnativa, Odoo Community Association (OCA)",
@@ -14,7 +14,7 @@
         "data/queue_job.xml",
         "views/queue_job_views.xml",
         "views/account_invoice_views.xml",
-        "wizards/validate_account_move_view.xml",
+        "wizards/validate_account_move_views.xml",
     ],
     "installable": True,
     "development_status": "Production/Stable",

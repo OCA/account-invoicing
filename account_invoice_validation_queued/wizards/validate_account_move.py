@@ -4,22 +4,25 @@
 
 from odoo import models
 
-from odoo.addons.queue_job.job import identity_exact
+from odoo.addons.queue_job.job import Job, identity_exact
 
 
 class ValidateAccountMove(models.TransientModel):
     _inherit = "validate.account.move"
 
     def enqueue_invoice_confirm(self):
-        queue_obj = self.env["queue.job"]
-        active_ids = self.env.context.get("active_ids", [])
-        moves = self.env["account.move"].browse(active_ids)
-        move_to_post = moves.filtered(lambda m: m.state == "draft").sorted(
+        if self.ignore_abnormal_amount:
+            self.abnormal_amount_partner_ids.ignore_abnormal_invoice_amount = True
+        if self.ignore_abnormal_date:
+            self.abnormal_date_partner_ids.ignore_abnormal_invoice_date = True
+        if self.force_post:
+            self.move_ids.auto_post = "no"
+        move_to_post = self.move_ids.filtered(lambda m: m.state == "draft").sorted(
             lambda m: (m.date, m.ref or "", m.id)
         )
         for move in move_to_post:
             new_delay = move.with_delay(
                 identity_key=identity_exact,
-            ).action_invoice_open_job()
-            job = queue_obj.search([("uuid", "=", new_delay.uuid)])
-            move.sudo().validation_job_ids = [(4, job.id)]
+            ).action_invoice_open_job(soft=not self.force_post)
+            job = Job.db_records_from_uuids(self.env, [new_delay.uuid])
+            move.validation_job_ids = [(4, job.id)]

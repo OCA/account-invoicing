@@ -2,7 +2,7 @@
 <odoo>
     <!-- Queue Job Channel -->
     <record id="invoice_open_job" model="queue.job.channel">
-        <field name="name">Invoice Open Job</field>
+        <field name="name">account_invoice_validation_queued</field>
         <field name="parent_id" ref="queue_job.channel_root" />
     </record>
 
