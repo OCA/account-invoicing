@@ -22,6 +22,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
+[account_invoice_crm_tag](account_invoice_crm_tag/) | 20.0.1.0.0 |  | Account Invoice CRM Tag
 [account_invoice_refund_link](account_invoice_refund_link/) | 20.0.1.0.0 |  | Show links between refunds and their originator invoices.
 [account_invoice_subscription_per_contact](account_invoice_subscription_per_contact/) | 20.0.1.0.0 | <a href='https://github.com/victoralmau'><img src='https://github.com/victoralmau.png' width='32' height='32' style='border-radius:50%;' alt='victoralmau'/></a> | Account Invoice Subscription per contact
 [account_invoice_tax_required](account_invoice_tax_required/) | 20.0.1.0.1 |  | Force the user to set taxes on invoice lines
