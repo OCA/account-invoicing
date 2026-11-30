@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-account-invoicing"
-version = "18.0.20261028.0"
+version = "18.0.20261130.0"
 dependencies = [
     "odoo-addon-account_billing==18.0.*",
     "odoo-addon-account_global_discount==18.0.*",
@@ -48,6 +48,7 @@ dependencies = [
     "odoo-addon-account_move_auto_post_ref==18.0.*",
     "odoo-addon-account_move_cancel_confirm==18.0.*",
     "odoo-addon-account_move_pivot_view==18.0.*",
+    "odoo-addon-account_move_tag==18.0.*",
     "odoo-addon-account_move_tier_validation==18.0.*",
     "odoo-addon-account_move_tier_validation_approver==18.0.*",
     "odoo-addon-account_payment_state_keep_draft==18.0.*",
