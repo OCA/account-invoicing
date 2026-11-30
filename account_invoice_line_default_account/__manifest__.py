@@ -4,12 +4,13 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 {
     "name": "Account Invoice Line Default Account",
-    "version": "16.0.1.0.0",
-    "depends": ["account", "base_partition"],
+    "version": "18.0.1.0.0",
+    "depends": ["account"],
     "author": "Therp BV,BCIM,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/account-invoicing",
     "license": "AGPL-3",
     "category": "Accounting",
+    "maintainers": ["nimarosa"],
     "data": [
         "views/res_partner.xml",
     ],

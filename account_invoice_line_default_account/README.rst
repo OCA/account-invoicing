@@ -42,6 +42,13 @@ product), the account will be automatically linked to the partner as
 default expense or income account, unless explicitly disabled in the
 partner record.
 
+The partner default account takes precedence over the account Odoo
+proposes from the partner's invoice history; on a line with a product,
+the product's account still wins. The line gets the default taxes of
+that account, as with any account Odoo puts on a line without product.
+The default accounts are company-dependent: each company of the invoice
+reads and learns its own value.
+
 **Table of contents**
 
 .. contents::
@@ -50,7 +57,9 @@ partner record.
 Known issues / Roadmap
 ======================
 
-
+- The default account is learned only when the user editing the invoice
+  may also edit the partner. Otherwise the invoice is saved as usual and
+  the partner is left unchanged.
 
 Bug Tracker
 ===========
@@ -82,6 +91,8 @@ Contributors
   - Simone Rubino <sir@takobi.online>
   - Lorenzo Battistini
 
+- Nimarosa <https://github.com/nimarosa>
+
 Maintainers
 -----------
 
@@ -94,6 +105,14 @@ This module is maintained by the OCA.
 OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
+
+.. |maintainer-nimarosa| image:: https://github.com/nimarosa.png?size=40px
+    :target: https://github.com/nimarosa
+    :alt: nimarosa
+
+Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:
+
+|maintainer-nimarosa| 
 
 This module is part of the `OCA/account-invoicing <https://github.com/OCA/account-invoicing/tree/18.0/account_invoice_line_default_account>`_ project on GitHub.
 
