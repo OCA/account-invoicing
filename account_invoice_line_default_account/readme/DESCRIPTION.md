@@ -11,3 +11,10 @@ account is entered on an invoice line (not automatically selected for a
 product), the account will be automatically linked to the partner as
 default expense or income account, unless explicitly disabled in the
 partner record.
+
+The partner default account takes precedence over the account Odoo
+proposes from the partner's invoice history; on a line with a product,
+the product's account still wins. The line gets the default taxes of
+that account, as with any account Odoo puts on a line without product.
+The default accounts are company-dependent: each company of the
+invoice reads and learns its own value.

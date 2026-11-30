@@ -4,3 +4,4 @@
 - [TAKOBI](https://takobi.online):
   - Simone Rubino \<sir@takobi.online\>
   - Lorenzo Battistini
+- Nimarosa \<<https://github.com/nimarosa>\>
