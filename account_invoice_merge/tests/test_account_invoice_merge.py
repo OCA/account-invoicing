@@ -128,6 +128,16 @@ class TestAccountInvoiceMerge(AccountTestInvoicingCommon):
             "INV-REF-1 INV-REF-2",
         )
 
+    def test_invoice_merge_keeps_salesperson(self):
+        salesperson = self.env["res.users"].create(
+            {"name": "Merge Salesperson", "login": "merge_salesperson"}
+        )
+        invoices = self.invoice1 | self.invoice2
+        invoices.invoice_user_id = salesperson
+        invoices_info = invoices.do_merge()
+        merged_invoice = self.inv_model.browse(next(iter(invoices_info)))
+        self.assertEqual(merged_invoice.invoice_user_id, salesperson)
+
     def test_invoice_merge_single_invoice(self):
         invoices_info = self.invoice1.do_merge()
         self.assertFalse(invoices_info)
