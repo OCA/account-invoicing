@@ -18,8 +18,9 @@ class SaleOrder(models.Model):
         for refund in new_moves.filtered(lambda move: move.move_type == "out_refund"):
             candidate_invoices = (
                 refund.invoice_line_ids.sale_line_ids.invoice_lines.move_id.filtered(
-                    lambda move: move.state != "cancel"
-                    and move.move_type == "out_invoice"
+                    lambda move: (
+                        move.state != "cancel" and move.move_type == "out_invoice"
+                    )
                 )
             )
             if len(candidate_invoices) == 1:
