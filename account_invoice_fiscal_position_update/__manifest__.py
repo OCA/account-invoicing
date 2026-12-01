@@ -7,15 +7,13 @@
 
 {
     "name": "Invoice Fiscal Position Update",
-    "version": "18.0.2.0.0",
+    "version": "19.0.2.0.0",
     "category": "Accounting",
     "license": "AGPL-3",
     "summary": "Changing the fiscal position of an invoice will auto-update "
     "invoice lines",
     "website": "https://github.com/OCA/account-invoicing",
-    "author": "Julius Network Solutions,"
-    "Akretion,"
-    "Odoo Community Association (OCA)",
+    "author": "Julius Network Solutions,Akretion,Odoo Community Association (OCA)",
     "maintainers": ["alexis-via"],
     "depends": ["account"],
     "installable": True,
