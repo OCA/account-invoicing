@@ -24,15 +24,28 @@ class AccountMove(models.Model):
         self.ensure_one()
         if not max_date:
             return True
+        compare_date = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param(
+                "account_invoice_check_picking_date.accounting_date_comparison", False
+            )
+        )
+        if compare_date:
+            return self.date == max_date.date()
         return self.date.month == max_date.month
 
     @api.model
     def _is_test_enabled(self):
         return config["test_enable"]
 
+    def _can_skip_picking_date_check(self):
+        return self.env.su or self.env.user.has_group("account.group_account_manager")
+
     def action_post(self):
-        if self._is_test_enabled() or self.env.context.get(
-            "skip_account_invoice_check_picking_date", False
+        if self._is_test_enabled() or (
+            self.env.context.get("skip_account_invoice_check_picking_date")
+            and self._can_skip_picking_date_check()
         ):
             return super().action_post()
         invoice_types = (
