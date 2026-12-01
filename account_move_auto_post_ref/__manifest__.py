@@ -4,7 +4,7 @@
 {
     "name": "Recurrent invoice ref propagation",
     "summary": "Propagate customer ref when auto-generating next recurring invoice",
-    "version": "18.0.1.0.1",
+    "version": "20.0.1.0.0",
     "development_status": "Alpha",
     "category": "Accounting/Accounting",
     "website": "https://github.com/OCA/account-invoicing",
