@@ -1,6 +1,6 @@
 # Copyright 2026 Moduon Team S.L.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl-3.0)
-from odoo.tests.common import tagged
+from odoo.tests.common import tagged, users
 
 from odoo.addons.account.tests.test_account_move_send import (
     TestAccountComposerPerformance,
@@ -53,3 +53,11 @@ class InvoiceBatchSend(TestAccountComposerPerformance, TestAccountMoveSendCommon
             wizard._get_default_mail_template_id(invoice1),
             self.env.ref("account.email_template_edi_invoice"),
         )
+
+    @users("user_account")
+    def test_mail_template_domain_for_invoicing_user(self):
+        wizard_model = self.env["account.move.send.batch.wizard"]
+        domain = wizard_model._fields["mail_template_id"].domain
+        templates = self.env["mail.template"].search(domain)
+        self.assertIn(self.move_template, templates)
+        self.assertEqual(set(templates.mapped("model")), {"account.move"})

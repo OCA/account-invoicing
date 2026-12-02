@@ -11,7 +11,7 @@ class AccountMoveSendBatchWizard(models.TransientModel):
         "mail.template",
         store=True,
         readonly=False,
-        domain=[("model_id", "=", "account.move")],
+        domain=[("model", "=", "account.move")],
     )
 
     def action_send_and_print(self, force_synchronous=False, allow_fallback_pdf=False):
