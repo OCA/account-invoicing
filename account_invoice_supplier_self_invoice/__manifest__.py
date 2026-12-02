@@ -4,11 +4,12 @@
 
 {
     "name": "Purchase Self Invoice",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "author": "CreuBlanca, Moduon, Odoo Community Association (OCA)",
     "category": "Accounting & Finance",
     "website": "https://github.com/OCA/account-invoicing",
     "license": "AGPL-3",
+    "maintainers": ["rafaelbn", "yajo"],
     "depends": ["account"],
     "data": [
         "data/mail_template_data.xml",
