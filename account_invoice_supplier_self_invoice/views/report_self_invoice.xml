@@ -137,23 +137,17 @@
         </xpath>
         <!-- Move type texts -->
         <xpath
-            expr="//t[@t-set='layout_document_title']/span[@t-elif=&quot;o.move_type == &apos;in_refund&apos;&quot;]"
-            position="replace"
+            expr="//t[@t-set='layout_document_title']/t[@t-if='not proforma']/span[@t-elif=&quot;o.move_type == &apos;in_refund&apos; and not o.journal_id.is_self_billing&quot;]"
+            position="before"
         >
-            <span
-                t-elif="o.move_type == 'in_refund' and not o.set_self_invoice"
-            >Vendor Credit Note</span>
             <span
                 t-elif="o.move_type == 'in_refund' and o.set_self_invoice"
             >Self-bill Credit Note</span>
         </xpath>
         <xpath
-            expr="//t[@t-set='layout_document_title']/span[@t-elif=&quot;o.move_type == &apos;in_invoice&apos;&quot;]"
-            position="replace"
+            expr="//t[@t-set='layout_document_title']/t[@t-if='not proforma']/span[@t-elif=&quot;o.move_type == &apos;in_invoice&apos; and not o.journal_id.is_self_billing&quot;]"
+            position="before"
         >
-            <span
-                t-elif="o.move_type == 'in_invoice' and not o.set_self_invoice"
-            >Vendor Bill</span>
             <span
                 t-elif="o.move_type == 'in_invoice' and o.set_self_invoice"
             >Self-bill Invoice</span>

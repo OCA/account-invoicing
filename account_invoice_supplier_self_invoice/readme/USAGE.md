@@ -1,10 +1,9 @@
-1.  Go to 'Accounting/Invoicing \> Settings \> Vendor Bills \> Self
-    Billing' and define a new prefix for Self Billing Invoices
+1.  Go to 'Accounting/Invoicing \> Configuration > Settings \> Vendor Bills \> Default Self Billing prefix' and define a new prefix for Self Billing Invoices
 2.  Go to 'Accounting/Invoicing \> Vendors \> Vendors'
-3.  Modify a Provider and click 'Set Self Invoice' inside the page
+3.  Modify a Provider and enable 'Approves Self Billing' inside the page
     'Invoicing'
 4.  Go to 'Accounting/Invoicing \> Vendors \> Bills'
-5.  Create an invoice for the provider and validate it
+5.  Create an invoice for the provider and confirm it
 6.  You can send the invoice before validation to ensure the vendor
     accepts it
 7.  The self invoice is accessible through the normal print button
