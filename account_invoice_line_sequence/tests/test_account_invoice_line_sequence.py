@@ -1,12 +1,21 @@
 from odoo.tests import Form
 from odoo.tests.common import TransactionCase
 
+from ..hooks import post_init_hook
+
 
 class TestAccountInvoiceLineSequence(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
+        cls.env = cls.env(
+            context=dict(
+                cls.env.context,
+                tracking_disable=True,
+                queue_job__no_delay=True,
+            )
+        )
+        post_init_hook(cls.env)
 
     def test_account_invoice_line_sequence(self):
         invoice = self.env.ref("account.1_demo_invoice_1")
