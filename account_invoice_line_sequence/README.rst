@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 =========================================
 Account Invoice line with sequence number
 =========================================
@@ -17,7 +13,7 @@ Account Invoice line with sequence number
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Faccount--invoicing-lightgray.png?logo=github
@@ -39,6 +35,13 @@ The sequence number always starts at 1 and rises incrementally: 1, 2, 3,
 ... To keep it that way, all sequence numbers are recalculated when
 invoice lines are created or reordered. Section and note lines are
 skipped. The line number is printed on the invoice report.
+
+On module installation, sequence numbers are computed for all existing
+invoices, which can take a long time on databases with lots of
+historical data. If the `module
+queue_job <https://github.com/OCA/queue/tree/18.0/queue_job>`__ is
+already installed on the database, that computation will be deferred and
+performed in jobs in the background
 
 **Table of contents**
 
