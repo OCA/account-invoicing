@@ -60,7 +60,7 @@ class AccountMoveLine(models.Model):
         return partner.property_account_expense
 
     def _compute_account_id(self):
-        # Odoo 18 already proposes, on a line without product, the account most
+        # Odoo already proposes, on a line without product, the account most
         # used with the partner; the partner's default account overrides it.
         res = super()._compute_account_id()
         for line in self:

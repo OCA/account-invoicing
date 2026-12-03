@@ -119,7 +119,7 @@ class DefaultAccountCases:
     def _make_history(self, account, times=2):
         """Invoices of the partner booked on ``account``.
 
-        Odoo 18 proposes, on a line without product, the account most used
+        Odoo proposes, on a line without product, the account most used
         with the partner. This gives it something to propose.
         """
         for _i in range(times):
