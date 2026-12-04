@@ -1,0 +1,31 @@
+<odoo>
+    <template
+        id="report_invoice_document_without_taxation"
+        inherit_id="account.report_invoice_document"
+    >
+        <xpath expr="//th[@name='th_taxes']" position="attributes">
+            <attribute
+                name="t-if"
+            >not o.company_id.show_report_without_taxes</attribute>
+        </xpath>
+        <xpath expr="//span[@id='line_tax_ids']/parent::td" position="attributes">
+            <attribute
+                name="t-if"
+            >not o.company_id.show_report_without_taxes</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="document_tax_totals_template_without_taxation"
+        inherit_id="account.document_tax_totals_template"
+    >
+        <xpath
+            expr="//t[@t-foreach=&quot;tax_totals['subtotals']&quot;]"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >not o.company_id.show_report_without_taxes and o._name == 'account.move'</attribute>
+        </xpath>
+    </template>
+</odoo>
