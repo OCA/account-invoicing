@@ -8,21 +8,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-08-09 02:45+0000\n"
-"PO-Revision-Date: 2026-11-24 17:41+0000\n"
+"POT-Creation-Date: 2026-12-04 16:43+0000\n"
+"PO-Revision-Date: 2026-12-04 17:45+0100\n"
 "Last-Translator: \"Pedro M. Baeza\" <pedro.baeza@tecnativa.com>\n"
 "Language-Team: Spanish (https://www.transifex.com/oca/teams/23907/es/)\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: \n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
-
-#. module: account_invoice_triple_discount
-#: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
-msgid "<span>Disc.%</span>"
-msgstr "<span>Desc.%</span>"
+"X-Generator: Poedit 3.10\n"
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
@@ -33,6 +28,16 @@ msgstr "<span>Desc. 2 (%)</span>"
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
 msgid "<span>Disc.3 %</span>"
 msgstr "<span>Desc.3 %</span>"
+
+#. module: account_invoice_triple_discount
+#: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
+msgid "Disc. (%)"
+msgstr "Desc. (%)"
+
+#. module: account_invoice_triple_discount
+#: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
+msgid "Disc. 1 (%)"
+msgstr "Desc. 1%"
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.invoice_triple_discount_form_view
@@ -74,27 +79,21 @@ msgstr "Descuento (%)"
 
 #. module: account_invoice_triple_discount
 #: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_account_move_line_discount1_limit
-#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_product_customerinfo_discount1_limit
-#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_product_supplierinfo_discount1_limit
-#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_purchase_order_line_discount1_limit
+#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_sale_order_line_discount1_limit
 #: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_triple_discount_mixin_discount1_limit
 msgid "Discount 1 must be lower than 100%."
 msgstr "El descuento 1 debe ser menor de 100%."
 
 #. module: account_invoice_triple_discount
 #: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_account_move_line_discount2_limit
-#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_product_customerinfo_discount2_limit
-#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_product_supplierinfo_discount2_limit
-#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_purchase_order_line_discount2_limit
+#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_sale_order_line_discount2_limit
 #: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_triple_discount_mixin_discount2_limit
 msgid "Discount 2 must be lower than 100%."
 msgstr "El descuento 2 debe ser menor de 100%."
 
 #. module: account_invoice_triple_discount
 #: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_account_move_line_discount3_limit
-#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_product_customerinfo_discount3_limit
-#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_product_supplierinfo_discount3_limit
-#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_purchase_order_line_discount3_limit
+#: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_sale_order_line_discount3_limit
 #: model:ir.model.constraint,message:account_invoice_triple_discount.constraint_triple_discount_mixin_discount3_limit
 msgid "Discount 3 must be lower than 100%."
 msgstr "El descuento 3 debe ser menor de 100%."
@@ -114,6 +113,9 @@ msgstr "Descuento total"
 #: model:ir.model,name:account_invoice_triple_discount.model_triple_discount_mixin
 msgid "Triple discount mixin"
 msgstr "Mixin de triple descuento"
+
+#~ msgid "<span>Disc.%</span>"
+#~ msgstr "<span>Desc.%</span>"
 
 #~ msgid "Discount 2 (%)"
 #~ msgstr "Descuento 2 (%)"

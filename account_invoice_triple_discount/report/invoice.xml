@@ -32,7 +32,8 @@
                 t-if="display_discount1"
                 t-att-class="discount_class"
             >
-                <span>Disc.%</span>
+                <span t-if="display_discount2 or display_discount3">Disc. 1 (%)</span>
+                <span t-else="">Disc. (%)</span>
             </th>
             <th
                 name="th_discount2"
