@@ -21,11 +21,6 @@ msgstr ""
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
-msgid "<span>Disc.%</span>"
-msgstr ""
-
-#. module: account_invoice_triple_discount
-#: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
 msgid "<span>Disc.2 %</span>"
 msgstr "<span>Disc.2 %</span>"
 
@@ -33,6 +28,16 @@ msgstr "<span>Disc.2 %</span>"
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
 msgid "<span>Disc.3 %</span>"
 msgstr "<span>Disc.3 %</span>"
+
+#. module: account_invoice_triple_discount
+#: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
+msgid "Disc. (%)"
+msgstr ""
+
+#. module: account_invoice_triple_discount
+#: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
+msgid "Disc. 1 (%)"
+msgstr ""
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.invoice_triple_discount_form_view

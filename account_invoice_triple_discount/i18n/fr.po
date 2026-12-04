@@ -22,11 +22,6 @@ msgstr ""
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
-msgid "<span>Disc.%</span>"
-msgstr "<span>Rem.%</span>"
-
-#. module: account_invoice_triple_discount
-#: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
 msgid "<span>Disc.2 %</span>"
 msgstr "<span>Rem.2 %</span>"
 
@@ -34,6 +29,16 @@ msgstr "<span>Rem.2 %</span>"
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
 msgid "<span>Disc.3 %</span>"
 msgstr "<span>Rem.3 %</span>"
+
+#. module: account_invoice_triple_discount
+#: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
+msgid "Disc. (%)"
+msgstr ""
+
+#. module: account_invoice_triple_discount
+#: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
+msgid "Disc. 1 (%)"
+msgstr ""
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.invoice_triple_discount_form_view
@@ -115,6 +120,9 @@ msgstr "Remise totale"
 #: model:ir.model,name:account_invoice_triple_discount.model_triple_discount_mixin
 msgid "Triple discount mixin"
 msgstr "Mixin de Triple Remise"
+
+#~ msgid "<span>Disc.%</span>"
+#~ msgstr "<span>Rem.%</span>"
 
 #~ msgid "Discount 1 (%)"
 #~ msgstr "Remise 1 (%)"
