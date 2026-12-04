@@ -18,4 +18,5 @@
         "views/partner_view.xml",
         "views/account_move_views.xml",
     ],
+    "pre_init_hook": "pre_init_hook",
 }
