@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-account-invoicing"
-version = "18.0.20261130.0"
+version = "18.0.20261204.0"
 dependencies = [
     "odoo-addon-account_billing==18.0.*",
     "odoo-addon-account_global_discount==18.0.*",
@@ -19,6 +19,7 @@ dependencies = [
     "odoo-addon-account_invoice_discount_display_amount==18.0.*",
     "odoo-addon-account_invoice_fiscal_position_update==18.0.*",
     "odoo-addon-account_invoice_fixed_discount==18.0.*",
+    "odoo-addon-account_invoice_line_mass_edit==18.0.*",
     "odoo-addon-account_invoice_line_sequence==18.0.*",
     "odoo-addon-account_invoice_merge==18.0.*",
     "odoo-addon-account_invoice_payment_term_date_due==18.0.*",
