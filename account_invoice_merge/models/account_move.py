@@ -60,7 +60,7 @@ class AccountMove(models.Model):
             "move_type": invoice.move_type,
             "state": "draft",
             "payment_reference": invoice.payment_reference or "",
-            "name": invoice.name or "",
+            "ref": invoice.ref or "",
             "fiscal_position_id": invoice.fiscal_position_id.id,
             "invoice_payment_term_id": invoice.invoice_payment_term_id.id,
             "invoice_line_ids": {},
@@ -124,6 +124,7 @@ class AccountMove(models.Model):
         new_invoices = {}
         seen_origins = {}
         seen_client_refs = {}
+        seen_customer_refs = {}
         sum_fields = self._get_sum_fields()
 
         for account_invoice in self._get_draft_invoices():
@@ -131,23 +132,17 @@ class AccountMove(models.Model):
             new_invoice = new_invoices.setdefault(invoice_key, ({}, []))
             origins = seen_origins.setdefault(invoice_key, set())
             client_refs = seen_client_refs.setdefault(invoice_key, set())
+            customer_refs = seen_customer_refs.setdefault(invoice_key, set())
             new_invoice[1].append(account_invoice.id)
             invoice_infos = new_invoice[0]
             if not invoice_infos:
                 invoice_infos.update(self._get_first_invoice_fields(account_invoice))
                 origins.add(account_invoice.invoice_origin)
                 client_refs.add(account_invoice.payment_reference)
+                customer_refs.add(account_invoice.ref)
                 if not keep_references:
-                    invoice_infos.pop("name")
+                    invoice_infos.pop("payment_reference")
             else:
-                if (
-                    account_invoice.name
-                    and keep_references
-                    and invoice_infos.get("name") != account_invoice.name
-                ):
-                    invoice_infos["name"] = (
-                        (invoice_infos["name"] or "") + " " + account_invoice.name
-                    )
                 if (
                     account_invoice.invoice_origin
                     and account_invoice.invoice_origin not in origins
@@ -158,8 +153,14 @@ class AccountMove(models.Model):
                         + account_invoice.invoice_origin
                     )
                     origins.add(account_invoice.invoice_origin)
+                if account_invoice.ref and account_invoice.ref not in customer_refs:
+                    invoice_infos["ref"] = (
+                        (invoice_infos["ref"] or "") + " " + account_invoice.ref
+                    )
+                    customer_refs.add(account_invoice.ref)
                 if (
-                    account_invoice.payment_reference
+                    keep_references
+                    and account_invoice.payment_reference
                     and account_invoice.payment_reference not in client_refs
                 ):
                     invoice_infos["payment_reference"] = (

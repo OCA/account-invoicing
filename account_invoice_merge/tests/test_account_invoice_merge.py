@@ -113,20 +113,38 @@ class TestAccountInvoiceMerge(AccountTestInvoicingCommon):
         )
 
         end_inv = self.inv_model.search(invoice_len_args)
-        single_end_inv = end_inv[-1]
+        single_end_inv = end_inv - start_inv
         self.assertEqual(len(end_inv), 4)
         self.assertEqual(len(single_end_inv.invoice_line_ids), 1)
         self.assertEqual(single_end_inv.invoice_line_ids.quantity, 2.0)
 
+    def _merge_with_references(self, keep_references):
+        self.invoice1.write({"ref": "CUST-1", "payment_reference": "PAY-1"})
+        self.invoice2.write({"ref": "CUST-2", "payment_reference": "PAY-2"})
+        invoices = self.invoice1 | self.invoice2
+        invoices_info = invoices.do_merge(keep_references=keep_references)
+        return self.inv_model.browse(next(iter(invoices_info)))
+
     def test_invoice_merge_keep_references(self):
-        self.invoice1.write({"name": "INV-REF-1"})
-        self.invoice2.write({"name": "INV-REF-2"})
-        invoices_info = (self.invoice1 | self.invoice2).do_merge(keep_references=True)
+        merged_invoice = self._merge_with_references(keep_references=True)
+        self.assertEqual(merged_invoice.ref, "CUST-1 CUST-2")
+        self.assertEqual(merged_invoice.payment_reference, "PAY-1 PAY-2")
+
+    def test_invoice_merge_drop_payment_references(self):
+        merged_invoice = self._merge_with_references(keep_references=False)
+        self.assertEqual(merged_invoice.ref, "CUST-1 CUST-2")
+        self.assertFalse(merged_invoice.payment_reference)
+
+    def test_invoice_merge_does_not_copy_invoice_numbers(self):
+        invoices = self.invoice1 | self.invoice2
+        invoices.action_post()
+        numbers = invoices.mapped("name")
+        invoices.button_draft()
+        invoices_info = invoices.do_merge(keep_references=True)
         merged_invoice = self.inv_model.browse(next(iter(invoices_info)))
-        self.assertEqual(
-            merged_invoice.name,
-            "INV-REF-1 INV-REF-2",
-        )
+        merged_invoice.action_post()
+        self.assertNotIn(merged_invoice.name, numbers)
+        self.assertNotIn(" ", merged_invoice.name)
 
     def test_invoice_merge_keeps_salesperson(self):
         salesperson = self.env["res.users"].create(
