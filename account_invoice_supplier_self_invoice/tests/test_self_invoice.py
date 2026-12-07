@@ -2,10 +2,24 @@
 # Copyright 2022 - Moduon
 # License AGPL-3.0 or later (https://www.gnuorg/licenses/agpl.html).
 
+from odoo.exceptions import UserError
 from odoo.tests import Form, common
 
 
 class TestSelfInvoice(common.TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.accountant = cls.env["res.users"].create(
+            {
+                "name": "Accountant",
+                "login": "accountant-self-invoice",
+                "group_ids": [
+                    (6, 0, [cls.env.ref("account.group_account_invoice").id])
+                ],
+            }
+        )
+
     def setUp(self):
         super().setUp()
         self.user = self.env.ref("base.user_admin")
@@ -130,3 +144,32 @@ class TestSelfInvoice(common.TransactionCase):
         self.invoice.with_user(self.user.id).action_post()
         self.assertTrue(self.invoice.invoice_date)
         self.assertTrue(self.invoice.self_invoice_number)
+
+    def _prepare_sendable_self_invoice(self):
+        with Form(self.partner) as f:
+            f.self_invoice = True
+        self.invoice.partner_id = self.partner
+        self.invoice._onchange_partner_id()
+        self.invoice.invoice_line_ids.price_unit = 20
+        return self.invoice
+
+    def _check_sendable(self, move):
+        self.env["account.move.send"].with_user(
+            self.accountant
+        )._check_move_constraints(move.with_user(self.accountant))
+
+    def test_send_draft_self_invoice(self):
+        move = self._prepare_sendable_self_invoice()
+        self.assertEqual(move.state, "draft")
+        self._check_sendable(move)
+
+    def test_send_posted_self_invoice(self):
+        move = self._prepare_sendable_self_invoice()
+        move.action_post()
+        self.assertTrue(move.self_invoice_number)
+        self._check_sendable(move)
+
+    def test_send_regular_vendor_bill_still_blocked(self):
+        self.assertFalse(self.invoice.set_self_invoice)
+        with self.assertRaises(UserError):
+            self._check_sendable(self.invoice)
