@@ -52,12 +52,9 @@ class TestAccountInvoiceAutoSendByEmail(TransactionCase):
             ],
             limit=1,
         )
-        cls.bank = cls.env.ref("base.res_bank_1")
         cls.partner_bank = cls.env["res.partner.bank"].create(
             {
-                "bank_id": cls.bank.id,
-                "acc_number": "300.300.300",
-                "acc_holder_name": "AccountHolderName",
+                "account_number": "300.300.300",
                 "partner_id": cls.company.partner_id.id,
             }
         )

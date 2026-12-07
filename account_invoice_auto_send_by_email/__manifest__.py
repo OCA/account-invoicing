@@ -4,7 +4,7 @@
 {
     "name": "Account Invoice Auto Send By Email",
     "summary": "Invoices with the email sending method are sent automatically.",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "license": "AGPL-3",

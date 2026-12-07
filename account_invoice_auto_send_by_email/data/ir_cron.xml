@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2023 Camptocamp SA
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo noupdate="1">
-    <record model="ir.cron" id="cron_send_email_invoice">
+    <record id="cron_send_email_invoice" model="ir.cron">
         <field name='name'>Account Invoice: Send email invoice</field>
-        <field name='interval_number'>1</field>
+        <field name="interval_number" eval="1" />
         <field name='interval_type'>days</field>
         <field name="active" eval="True" />
         <field
