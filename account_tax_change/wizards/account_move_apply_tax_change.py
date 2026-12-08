@@ -54,7 +54,11 @@ class AccountMoveApplyTaxChange(models.TransientModel):
                 self.env._(
                     "Unable to update taxes on the following invoices:\n\n- %s"
                     "\n\nThese invoices could be already paid, posted or cancelled.",
-                    "\n- ".join(invoices.mapped("name")),
+                    "\n- ".join(
+                        invoice.display_name
+                        or self.env._("Invoice (ID: %(id)s)", id=invoice.id)
+                        for invoice in invoices
+                    ),
                 )
             )
 
