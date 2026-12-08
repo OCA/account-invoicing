@@ -13,6 +13,7 @@ class Common(TransactionCaseWithUserDemo):
 
     @classmethod
     def setUpClassOrder(cls):
+        cls.env.company.invoice_section_name_scheme = False
         cls.partner_1 = cls.env["res.partner"].create({"name": "Partner 1"})
         cls.product_1 = cls.env["product.product"].create(
             {"name": "Product 1", "list_price": 20, "invoice_policy": "order"}
