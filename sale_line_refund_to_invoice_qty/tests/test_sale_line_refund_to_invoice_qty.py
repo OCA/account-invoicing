@@ -87,3 +87,35 @@ class TestSaleLineRefundToInvoiceQty(BaseCommon):
         # Check after posting credit note
         credit_note.action_post()
         self.assertEqual(self.order.order_line[0].qty_invoiced_posted, 0.0)
+
+    def test_refund_down_payment_not_to_reinvoice(self):
+        """
+        A credited down payment is no longer invoiced, even when the credit
+        note is not to be reinvoiced, so the final invoice does not deduct it.
+        """
+        down_payment = (
+            self.env["sale.advance.payment.inv"]
+            .with_context(
+                active_model="sale.order",
+                active_ids=self.order.ids,
+                active_id=self.order.id,
+            )
+            .create({"advance_payment_method": "percentage", "amount": 30.0})
+            ._create_invoices(self.order)
+        )
+        down_payment.action_post()
+        dp_line = self.order.order_line.filtered(
+            lambda line: line.is_downpayment and not line.display_type
+        )
+        self.assertEqual(dp_line.qty_invoiced, 1.0)
+        reversal_wizard = self.move_reversal_wiz(down_payment)
+        reversal_wizard.write({"sale_qty_to_reinvoice": False})
+        credit_note = self.env["account.move"].browse(
+            reversal_wizard.reverse_moves()["res_id"]
+        )
+        credit_note.action_post()
+        self.assertEqual(dp_line.qty_invoiced, 0.0)
+        self.assertEqual(dp_line.qty_invoiced_posted, 0.0)
+        self.assertEqual(dp_line.qty_to_invoice, 0.0)
+        self.assertEqual(dp_line.qty_refunded_not_invoiceable, 0.0)
+        self.assertNotIn(dp_line, self.order._get_invoiceable_lines(final=True))

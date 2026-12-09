@@ -22,7 +22,7 @@ class SaleOrderLine(models.Model):
         res = super()._compute_qty_invoiced()
         # Revert effect of refunds in invoice_qty when `sale_qty_to_reinvoice`
         # is not set.
-        for line in self:
+        for line in self.filtered(lambda line: not line.is_downpayment):
             qty_invoiced = line.qty_invoiced
             for invoice_line in line.invoice_lines:
                 if (
@@ -46,7 +46,7 @@ class SaleOrderLine(models.Model):
         res = super()._compute_qty_invoiced_posted()
         # Revert effect of refunds in qty_invoiced_posted when
         # `sale_qty_to_reinvoice` is not set.
-        for line in self:
+        for line in self.filtered(lambda line: not line.is_downpayment):
             qty_invoiced_posted = line.qty_invoiced_posted
             for invoice_line in line.invoice_lines:
                 if (
@@ -74,7 +74,8 @@ class SaleOrderLine(models.Model):
         "invoice_lines.sale_qty_to_reinvoice",
     )
     def _compute_qty_refunded_not_invoiceable(self):
-        for line in self:
+        self.filtered("is_downpayment").qty_refunded_not_invoiceable = 0.0
+        for line in self.filtered(lambda line: not line.is_downpayment):
             qty_ref_not_inv = 0.0
             for invoice_line in line.invoice_lines:
                 if (
