@@ -18,6 +18,7 @@
                         decoration-info="not supplierinfo_id"
                     >
                         <field name="product_id" />
+                        <field name="supplierinfo_id" column_invisible="1" />
                         <field
                             name="current_min_quantity"
                             invisible="not supplierinfo_id"
