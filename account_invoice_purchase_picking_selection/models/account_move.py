@@ -30,8 +30,10 @@ class AccountMove(models.Model):
         invoice_vals = purchase.with_company(purchase.company_id)._prepare_invoice()
         has_invoice_lines = bool(
             self.invoice_line_ids.filtered(
-                lambda line: line.display_type
-                not in ("line_section", "line_subsection", "line_note")
+                lambda line: (
+                    line.display_type
+                    not in ("line_section", "line_subsection", "line_note")
+                )
             )
         )
         currency_id = (

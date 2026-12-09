@@ -432,12 +432,14 @@ class TestGeneralLedgerReport(AccountTestInvoicingCommon):
         self.assertEqual(invoice.invoice_origin, self.purchase_order.name)
         self.assertEqual(len(invoice.invoice_line_ids), 2)
         invoice_line_1 = invoice.invoice_line_ids.filtered(
-            lambda x: x.product_id == self.product_1
-            and x.picking_invoiced_id == picking
+            lambda x: (
+                x.product_id == self.product_1 and x.picking_invoiced_id == picking
+            )
         )
         invoice_line_2 = invoice.invoice_line_ids.filtered(
-            lambda x: x.product_id == self.product_2
-            and x.picking_invoiced_id == picking
+            lambda x: (
+                x.product_id == self.product_2 and x.picking_invoiced_id == picking
+            )
         )
         self.assertRecordValues(
             invoice_line_1,
@@ -480,12 +482,14 @@ class TestGeneralLedgerReport(AccountTestInvoicingCommon):
         self.assertEqual(invoice.invoice_origin, self.purchase_order.name)
         self.assertEqual(len(invoice.invoice_line_ids), 4)
         invoice_line_3 = invoice.invoice_line_ids.filtered(
-            lambda x: x.product_id == self.product_1
-            and x.picking_invoiced_id == picking2
+            lambda x: (
+                x.product_id == self.product_1 and x.picking_invoiced_id == picking2
+            )
         )
         invoice_line_4 = invoice.invoice_line_ids.filtered(
-            lambda x: x.product_id == self.product_2
-            and x.picking_invoiced_id == picking2
+            lambda x: (
+                x.product_id == self.product_2 and x.picking_invoiced_id == picking2
+            )
         )
         self.assertRecordValues(
             invoice_line_3,
@@ -560,12 +564,14 @@ class TestGeneralLedgerReport(AccountTestInvoicingCommon):
         self.assertEqual(invoice.invoice_origin, self.purchase_order.name)
         self.assertEqual(len(invoice.invoice_line_ids), 2)
         invoice_line_1 = invoice.invoice_line_ids.filtered(
-            lambda x: x.product_id == self.product_1
-            and x.picking_invoiced_id == picking
+            lambda x: (
+                x.product_id == self.product_1 and x.picking_invoiced_id == picking
+            )
         )
         invoice_line_2 = invoice.invoice_line_ids.filtered(
-            lambda x: x.product_id == self.product_2
-            and x.picking_invoiced_id == picking
+            lambda x: (
+                x.product_id == self.product_2 and x.picking_invoiced_id == picking
+            )
         )
         self.assertRecordValues(
             invoice_line_1,
