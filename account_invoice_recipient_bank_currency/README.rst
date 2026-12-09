@@ -36,10 +36,24 @@ This module computes the 'Recipient Bank' field on invoices considering
 the move's company and currency. It's useful for managing bank details
 in different currencies.
 
+Since 20.0, the currency of the bank accounts is no longer in the
+standard: this module adds it back. When the account proposed by the
+standard is in another currency than the invoice, an account in the
+invoice currency, or without currency, is proposed instead.
+
 **Table of contents**
 
 .. contents::
    :local:
+
+Usage
+=====
+
+1. Enable multi-currency.
+2. On the bank accounts, set the currency of each one.
+3. Create an invoice and choose its currency: the recipient bank account
+   is the first one in that currency (or without currency). If there is
+   none, the standard account is kept.
 
 Bug Tracker
 ===========
@@ -64,7 +78,8 @@ Contributors
 
 - `ForgeFlow <https://forgeflow.com>`__:
 
-     - Laura Cazorla <laura.cazorla@forgeflow.com>
+  - Laura Cazorla <laura.cazorla@forgeflow.com>
+  - Marc Gimeno
 
 Maintainers
 -----------
