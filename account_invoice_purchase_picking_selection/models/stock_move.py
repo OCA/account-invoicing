@@ -13,7 +13,7 @@ class StockMove(models.Model):
     qty_received_invoiced = fields.Float(
         compute="_compute_qty_received_invoiced",
         string="Billed Qty",
-        digits="Product Unit of Measure",
+        digits="Product Unit",
         store=True,
     )
     qty_received_to_invoice = fields.Float(
@@ -21,7 +21,7 @@ class StockMove(models.Model):
         string="To Invoice Quantity",
         store=True,
         readonly=True,
-        digits="Product Unit of Measure",
+        digits="Product Unit",
     )
 
     @api.depends(
@@ -38,11 +38,11 @@ class StockMove(models.Model):
                     continue
                 if inv_line.move_id.move_type == "in_invoice":
                     qty += inv_line.product_uom_id._compute_quantity(
-                        inv_line.quantity, line.product_uom
+                        inv_line.quantity, line.uom_id
                     )
                 elif inv_line.move_id.move_type == "in_refund":
                     qty -= inv_line.product_uom_id._compute_quantity(
-                        inv_line.quantity, line.product_uom
+                        inv_line.quantity, line.uom_id
                     )
             line.qty_received_invoiced = qty
             line.qty_received_to_invoice = (
@@ -58,9 +58,9 @@ class StockMove(models.Model):
         """
         line_vals = self.purchase_line_id._prepare_account_move_line(account_move)
         quantity = self.qty_received_to_invoice
-        if self.product_uom != self.purchase_line_id.product_uom_id:
-            quantity = self.product_uom._compute_quantity(
-                quantity, self.purchase_line_id.product_uom_id
+        if self.uom_id != self.purchase_line_id.uom_id:
+            quantity = self.uom_id._compute_quantity(
+                quantity, self.purchase_line_id.uom_id
             )
         line_vals.update(
             {

@@ -30,9 +30,7 @@ class StockPicking(models.Model):
         "state", "move_ids.qty_received_to_invoice", "purchase_id.invoice_status"
     )
     def _compute_received_invoiced_status(self):
-        precision = self.env["decimal.precision"].precision_get(
-            "Product Unit of Measure"
-        )
+        precision = self.env["decimal.precision"].precision_get("Product Unit")
         for picking in self:
             if picking.state != "done" or not picking.purchase_id:
                 picking.received_invoiced_status = "no"
@@ -73,25 +71,12 @@ class StockPicking(models.Model):
                 picking.display_name = display_name
         return res
 
-    def search(self, domain, offset=0, limit=None, order=None):
+    @api.model
+    def _search(self, domain, offset=0, limit=None, order=None, **kwargs):
         if self.env.context.get("filter_picking_autocomplete"):
             domain = Domain.AND([domain or [], self._get_picking_extra_domain()])
-        return super().search(domain, offset=offset, limit=limit, order=order)
-
-    def read_group(
-        self, domain, fields, groupby, offset=0, limit=None, orderby=False, lazy=True
-    ):
-        domain = domain or []
-        if self.env.context.get("filter_picking_autocomplete"):
-            domain = Domain.AND([domain, self._get_picking_extra_domain()])
-        return super().read_group(
-            domain,
-            fields,
-            groupby,
-            offset=offset,
-            limit=limit,
-            orderby=orderby,
-            lazy=lazy,
+        return super()._search(
+            domain, offset=offset, limit=limit, order=order, **kwargs
         )
 
     @api.model

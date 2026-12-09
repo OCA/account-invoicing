@@ -63,9 +63,7 @@ class AccountMove(models.Model):
             if self.invoice_line_ids
             else 10
         )
-        precision = self.env["decimal.precision"].precision_get(
-            "Product Unit of Measure"
-        )
+        precision = self.env["decimal.precision"].precision_get("Product Unit")
         if float_is_zero(
             stock_move.qty_received_to_invoice, precision_digits=precision
         ):
