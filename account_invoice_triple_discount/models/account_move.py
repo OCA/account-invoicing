@@ -43,9 +43,8 @@ class AccountMove(models.Model):
 
     def _has_discount(self):
         self.ensure_one()
+        # Negative discounts (surcharges) must be displayed as well
         return any(
-            [
-                line._compute_aggregated_discount(line.discount) > 0
-                for line in self.invoice_line_ids
-            ]
+            line.discount or line.discount2 or line.discount3
+            for line in self.invoice_line_ids
         )
