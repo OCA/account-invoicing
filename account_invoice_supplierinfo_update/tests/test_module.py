@@ -1,7 +1,7 @@
 # Copyright 2016 Chafique DELLI @ Akretion
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -135,3 +135,26 @@ class TestModule(AccountTestInvoicingCommon):
 
         self.assertEqual(supplierinfo_a.price, 5400.0)
         self.assertEqual(supplierinfo_a.product_uom, self.uom_dozen)
+
+    def test_update_existing_supplierinfo_through_form(self):
+        supplierinfo = self.ProductSupplierinfo.create(
+            {
+                "partner_id": self.invoice.supplier_partner_id.id,
+                "product_tmpl_id": self.product_a.product_tmpl_id.id,
+                "price": 1.0,
+            }
+        )
+        action = self.invoice.check_supplierinfo()
+        wizard = Form(
+            self.WizardUpdateSupplierinfo.with_context(**action["context"]),
+            view=action["view_id"],
+        ).save()
+        wizard.update_supplierinfo()
+        supplierinfos = self.ProductSupplierinfo.search(
+            [
+                ("partner_id", "=", self.invoice.supplier_partner_id.id),
+                ("product_tmpl_id", "=", self.product_a.product_tmpl_id.id),
+            ]
+        )
+        self.assertEqual(supplierinfos, supplierinfo)
+        self.assertEqual(supplierinfo.price, 400.0)
