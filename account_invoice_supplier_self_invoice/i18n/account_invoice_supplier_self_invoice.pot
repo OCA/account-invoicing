@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -148,9 +148,27 @@ msgid "Different Invoice Reference and Self-Bill Invoice Number"
 msgstr ""
 
 #. module: account_invoice_supplier_self_invoice
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move_send__display_name
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: account_invoice_supplier_self_invoice
 #: model:ir.model.fields,help:account_invoice_supplier_self_invoice.field_res_partner__self_invoice_report_footer
 #: model:ir.model.fields,help:account_invoice_supplier_self_invoice.field_res_users__self_invoice_report_footer
 msgid "Footer text displayed at the bottom of the self invoice reports."
+msgstr ""
+
+#. module: account_invoice_supplier_self_invoice
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move__id
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move_send__id
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_company__id
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_config_settings__id
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_partner__id
+msgid "ID"
 msgstr ""
 
 #. module: account_invoice_supplier_self_invoice
@@ -298,16 +316,6 @@ msgstr ""
 #. module: account_invoice_supplier_self_invoice
 #: model_terms:ir.ui.view,arch_db:account_invoice_supplier_self_invoice.res_config_settings_view_form
 msgid "Values set here are company-specific."
-msgstr ""
-
-#. module: account_invoice_supplier_self_invoice
-#: model_terms:ir.ui.view,arch_db:account_invoice_supplier_self_invoice.report_invoice_document_self_invoice
-msgid "Vendor Bill"
-msgstr ""
-
-#. module: account_invoice_supplier_self_invoice
-#: model_terms:ir.ui.view,arch_db:account_invoice_supplier_self_invoice.report_invoice_document_self_invoice
-msgid "Vendor Credit Note"
 msgstr ""
 
 #. module: account_invoice_supplier_self_invoice
