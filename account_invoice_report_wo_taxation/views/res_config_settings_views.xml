@@ -1,0 +1,24 @@
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings (account_invoice_report_wo_taxation)</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//block[@name='main_currency_setting_container']"
+                position="after"
+            >
+                <block title="Invoice report" id="invoice_report">
+                    <setting
+                        id="show_report_without_taxes"
+                        help="If enabled, the invoice report will be shown without taxes."
+                    >
+                        <field name="show_report_without_taxes" />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
