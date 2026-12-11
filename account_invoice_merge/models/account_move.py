@@ -60,7 +60,6 @@ class AccountMove(models.Model):
             "move_type": invoice.move_type,
             "state": "draft",
             "payment_reference": invoice.payment_reference or "",
-            "name": invoice.name or False,
             "fiscal_position_id": invoice.fiscal_position_id.id,
             "invoice_payment_term_id": invoice.invoice_payment_term_id.id,
             "invoice_line_ids": {},
@@ -115,7 +114,9 @@ class AccountMove(models.Model):
         * Invoice lines are exactly the same except for the quantity and unit
 
          @param self: The object pointer.
-         @param keep_references: If True, keep reference of original invoices
+         @param keep_references: Kept for compatibility. The merged invoice never
+            takes the name of the original invoices: it gets the next number of
+            the journal when posted
 
          @return: new account invoice id
 
@@ -138,17 +139,7 @@ class AccountMove(models.Model):
                 invoice_infos.update(self._get_first_invoice_fields(account_invoice))
                 origins.add(account_invoice.invoice_origin)
                 client_refs.add(account_invoice.payment_reference)
-                if not keep_references:
-                    invoice_infos.pop("name")
             else:
-                if (
-                    account_invoice.name
-                    and keep_references
-                    and invoice_infos.get("name") != account_invoice.name
-                ):
-                    invoice_infos["name"] = (
-                        (invoice_infos["name"] or "") + " " + account_invoice.name
-                    )
                 if (
                     account_invoice.invoice_origin
                     and account_invoice.invoice_origin not in origins

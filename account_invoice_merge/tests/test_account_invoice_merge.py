@@ -498,3 +498,49 @@ class TestAccountInvoiceMerge(AccountTestInvoicingCommon):
 
         self.invoice5.action_post()
         self.assertEqual(self.invoice5.name, "CUST0002")
+
+    def _post_and_reset_to_draft(self, invoice):
+        """Post the invoice after a custom numbered one and reset it to draft.
+
+        A draft that was posted before keeps its number, as when a user resets
+        an invoice to draft to merge it.
+        """
+        numbered_invoice = self.init_invoice(
+            "out_invoice",
+            partner=self.partner_b,
+            invoice_date=fields.Date.today(),
+            products=self.product_a,
+        )
+        numbered_invoice.name = "CUST0001"
+        numbered_invoice.action_post()
+        invoice.action_post()
+        invoice.button_draft()
+        self.assertEqual(invoice.name, "CUST0002")
+
+    def test_merge_does_not_concatenate_names(self):
+        """A merged invoice must not get the names of the originals joined.
+
+        Joining an empty name with "CUST0002" gives " CUST0002": the leading
+        space starts a new sequence prefix and the journal numbering restarts.
+        """
+        self._post_and_reset_to_draft(self.invoice2)
+        invoices_info = (self.invoice1 | self.invoice2).do_merge(
+            date_invoice=fields.Date.today()
+        )
+        merged_invoice = self.inv_model.browse(list(invoices_info))
+        self.assertIs(merged_invoice.name, False)
+        merged_invoice.action_post()
+        self.assertEqual(merged_invoice.name, "CUST0003")
+
+    def test_merge_does_not_reuse_name(self):
+        """A merged invoice must not take the name of a cancelled original."""
+        self._post_and_reset_to_draft(self.invoice2)
+        invoices_info = (self.invoice2 | self.invoice1).do_merge(
+            date_invoice=fields.Date.today()
+        )
+        merged_invoice = self.inv_model.browse(list(invoices_info))
+        self.assertIs(merged_invoice.name, False)
+        self.assertEqual(self.invoice2.state, "cancel")
+        self.assertEqual(self.invoice2.name, "CUST0002")
+        merged_invoice.action_post()
+        self.assertEqual(merged_invoice.name, "CUST0003")
