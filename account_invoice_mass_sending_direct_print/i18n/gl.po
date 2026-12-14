@@ -6,111 +6,129 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 19:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_invoice_mass_sending_direct_print
 #: model:ir.model,name:account_invoice_mass_sending_direct_print.model_account_invoice_send
+#, fuzzy
 msgid "Account Invoice Send"
-msgstr ""
+msgstr "Enviar factura"
 
 #. module: account_invoice_mass_sending_direct_print
 #: model_terms:ir.ui.view,arch_db:account_invoice_mass_sending_direct_print.res_config_settings_view_form_inherit_mass_sending_direct_print
+#, fuzzy
 msgid ""
 "Allows the invoice to be printed automatically via a background job when "
 "using the <i>Send &amp; Print</i> wizard."
 msgstr ""
+"Permite imprimir a factura automaticamente mediante unha tarefa en segundo "
+"plano ao usar o asistente <i>Enviar e imprimir</i>."
 
 #. module: account_invoice_mass_sending_direct_print
 #: model:ir.model.fields,help:account_invoice_mass_sending_direct_print.field_res_config_settings__invoice_is_direct_print
+#, fuzzy
 msgid ""
 "Allows the invoice to be printed automatically via a background job when "
 "using the `Send & Print` wizard."
 msgstr ""
+"Permite imprimir a factura automaticamente mediante unha tarefa en segundo "
+"plano ao usar o asistente `Send & Print`."
 
 #. module: account_invoice_mass_sending_direct_print
 #: model:ir.model,name:account_invoice_mass_sending_direct_print.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: account_invoice_mass_sending_direct_print
 #: model:ir.model,name:account_invoice_mass_sending_direct_print.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: account_invoice_mass_sending_direct_print
 #: model:ir.model.fields,field_description:account_invoice_mass_sending_direct_print.field_account_invoice_send__is_direct_print
 #: model:ir.model.fields,field_description:account_invoice_mass_sending_direct_print.field_res_company__invoice_is_direct_print
 #: model_terms:ir.ui.view,arch_db:account_invoice_mass_sending_direct_print.account_invoice_send_wizard_form
+#, fuzzy
 msgid "Direct Print"
-msgstr ""
+msgstr "Impresión directa"
 
 #. module: account_invoice_mass_sending_direct_print
 #: model:ir.model.fields,field_description:account_invoice_mass_sending_direct_print.field_res_config_settings__invoice_is_direct_print
+#, fuzzy
 msgid "Invoice Is Direct Print"
-msgstr ""
+msgstr "A factura é de impresión directa"
 
 #. module: account_invoice_mass_sending_direct_print
 #. odoo-python
 #: code:addons/account_invoice_mass_sending_direct_print/wizards/account_invoice_send.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Invoices %(ineligible_invoices)s were already in processing or do not have "
 "an email address defined."
 msgstr ""
+"As facturas %(ineligible_invoices)s xa se estaban procesando ou non teñen un "
+"enderezo de correo electrónico definido."
 
 #. module: account_invoice_mass_sending_direct_print
 #. odoo-python
 #: code:addons/account_invoice_mass_sending_direct_print/wizards/account_invoice_send.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Invoices: Mass sending"
-msgstr ""
+msgstr "Facturas: Envío masivo"
 
 #. module: account_invoice_mass_sending_direct_print
 #: model:ir.model,name:account_invoice_mass_sending_direct_print.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_invoice_mass_sending_direct_print
 #. odoo-python
 #: code:addons/account_invoice_mass_sending_direct_print/models/ir_actions_report.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "No printer found for the report."
-msgstr ""
+msgstr "Non se atopou ningunha impresora para o informe."
 
 #. module: account_invoice_mass_sending_direct_print
 #: model_terms:ir.ui.view,arch_db:account_invoice_mass_sending_direct_print.account_invoice_send_wizard_form
+#, fuzzy
 msgid "Print Invoice (Job Queue)"
-msgstr ""
+msgstr "Imprimir factura (cola de traballos)"
 
 #. module: account_invoice_mass_sending_direct_print
 #. odoo-python
 #: code:addons/account_invoice_mass_sending_direct_print/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Print invoice %(name)s"
-msgstr ""
+msgstr "Imprimir factura %(name)s"
 
 #. module: account_invoice_mass_sending_direct_print
 #: model:ir.model,name:account_invoice_mass_sending_direct_print.model_ir_actions_report
+#, fuzzy
 msgid "Report Action"
-msgstr ""
+msgstr "Acción de informe"
 
 #. module: account_invoice_mass_sending_direct_print
 #. odoo-python
 #: code:addons/account_invoice_mass_sending_direct_print/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Send invoice %(name)s by email"
-msgstr ""
+msgstr "Enviar a factura %(name)s por correo electrónico"
 
 #. module: account_invoice_mass_sending_direct_print
 #. odoo-python
 #: code:addons/account_invoice_mass_sending_direct_print/wizards/account_invoice_send.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The sending of %(invoices_count)d invoices will be processed in background."
-msgstr ""
+msgstr "O envío de %(invoices_count)d facturas procesarase en segundo plano."
