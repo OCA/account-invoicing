@@ -8,8 +8,23 @@
         <field name="arch" type="xml">
             <data>
                 <xpath expr="//field[@name='tax_totals']" position="after">
-                    <field name="price_total_no_discount" />
-                    <field name="discount_total" />
+                    <field name="invoice_display_discount_with_tax" invisible="1" />
+                    <field
+                        name="price_subtotal_no_discount"
+                        invisible="invoice_display_discount_with_tax"
+                    />
+                    <field
+                        name="discount_subtotal"
+                        invisible="invoice_display_discount_with_tax"
+                    />
+                    <field
+                        name="price_total_no_discount"
+                        invisible="not invoice_display_discount_with_tax"
+                    />
+                    <field
+                        name="discount_total"
+                        invisible="not invoice_display_discount_with_tax"
+                    />
                 </xpath>
             </data>
         </field>

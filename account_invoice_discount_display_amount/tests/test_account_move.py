@@ -87,6 +87,8 @@ class TestAccountMoveLine(TestInvoiceDiscountDisplayCommon):
 
         self.assertEqual(invoice.discount_total, 1147.5)
         self.assertEqual(invoice.price_total_no_discount, 2525)
+        self.assertEqual(invoice.price_subtotal_no_discount, 2100)
+        self.assertEqual(invoice.discount_subtotal, 950)
 
     def test07_check_invoice_when_lines_change(self):
         # Producing a recompute of discount_total/price_total_no_discount
@@ -104,3 +106,5 @@ class TestAccountMoveLine(TestInvoiceDiscountDisplayCommon):
 
         self.assertEqual(invoice.price_total_no_discount, 2587.5)
         self.assertEqual(invoice.discount_total, 1168.75)
+        self.assertEqual(invoice.price_subtotal_no_discount, 2070)
+        self.assertEqual(invoice.discount_subtotal, 935)

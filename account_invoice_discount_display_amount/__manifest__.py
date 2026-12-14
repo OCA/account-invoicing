@@ -12,6 +12,7 @@
     "website": "https://github.com/OCA/account-invoicing",
     "depends": ["base", "account"],
     "data": [
+        "views/res_config_settings.xml",
         "views/account_move_views.xml",
         "report/report_invoice.xml",
     ],
