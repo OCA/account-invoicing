@@ -6,38 +6,49 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 19:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_invoice_date_from_picking
 #: model:ir.model,name:sale_invoice_date_from_picking.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_invoice_date_from_picking
 #: model:ir.model,name:sale_invoice_date_from_picking.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_invoice_date_from_picking
 #: model:ir.model.fields,field_description:sale_invoice_date_from_picking.field_res_company__picking_date_field_for_invoice_date
 #: model:ir.model.fields,field_description:sale_invoice_date_from_picking.field_res_config_settings__picking_date_field_for_invoice_date
+#, fuzzy
 msgid "Picking Date Field For Invoice Date"
-msgstr ""
+msgstr "Campo de data do albará para a data da factura"
 
 #. module: sale_invoice_date_from_picking
 #: model:ir.model,name:sale_invoice_date_from_picking.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_invoice_date_from_picking
 #: model_terms:ir.ui.view,arch_db:sale_invoice_date_from_picking.view_stock_config_settings
+#, fuzzy
 msgid ""
 "Select the date or datetime field from the picking.\n"
 "                            If set, the value of this field or the effective date of the last completed picking associated with the sales order will be used as the invoice date."
 msgstr ""
+"Seleccione o campo de data ou de data e hora do albará.\n"
+"                            Se se define, o valor deste campo ou a data "
+"efectiva do último albará completado asociado ao pedido de venda usarase "
+"como data da factura."
