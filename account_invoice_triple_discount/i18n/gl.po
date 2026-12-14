@@ -9,70 +9,82 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-08-09 02:45+0000\n"
-"PO-Revision-Date: 2017-08-09 02:45+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 17:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
+#, fuzzy
 msgid "<span>Disc.1 %</span>"
-msgstr ""
+msgstr "<span>Desc.1 %</span>"
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
+#, fuzzy
 msgid "<span>Disc.2 %</span>"
-msgstr ""
+msgstr "<span>Desc. 2 %</span>"
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.report_invoice_document
+#, fuzzy
 msgid "<span>Disc.3 %</span>"
-msgstr ""
+msgstr "<span>Desc.3 %</span>"
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.invoice_triple_discount_form_view
+#, fuzzy
 msgid "Disc.1%"
-msgstr ""
+msgstr "Desc.1%"
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.invoice_triple_discount_form_view
+#, fuzzy
 msgid "Disc.2%"
-msgstr ""
+msgstr "Desc.2%"
 
 #. module: account_invoice_triple_discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.invoice_triple_discount_form_view
+#, fuzzy
 msgid "Disc.3%"
-msgstr ""
+msgstr "Desc.3%"
 
 #. module: account_invoice_triple_discount
 #: model:ir.model.fields,field_description:account_invoice_triple_discount.field_account_move_line__discount1
+#, fuzzy
 msgid "Discount 1 (%)"
-msgstr ""
+msgstr "Desconto 1 (%)"
 
 #. module: account_invoice_triple_discount
 #: model:ir.model.fields,field_description:account_invoice_triple_discount.field_account_move_line__discount2
+#, fuzzy
 msgid "Discount 2 (%)"
-msgstr ""
+msgstr "Desconto 2 (%)"
 
 #. module: account_invoice_triple_discount
 #: model:ir.model.fields,field_description:account_invoice_triple_discount.field_account_move_line__discount3
+#, fuzzy
 msgid "Discount 3 (%)"
-msgstr ""
+msgstr "Desconto 3 (%)"
 
 #. module: account_invoice_triple_discount
 #: model:ir.model,name:account_invoice_triple_discount.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_invoice_triple_discount
 #: model:ir.model.fields,field_description:account_invoice_triple_discount.field_account_move_line__discount
 #: model_terms:ir.ui.view,arch_db:account_invoice_triple_discount.invoice_triple_discount_form_view
+#, fuzzy
 msgid "Total discount"
-msgstr ""
+msgstr "Desconto total"
 
 #~ msgid "Invoice"
 #~ msgstr "Factura"
