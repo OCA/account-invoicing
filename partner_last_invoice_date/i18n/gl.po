@@ -1,0 +1,37 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* partner_last_invoice_date
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+
+#. module: partner_last_invoice_date
+#: model:ir.model,name:partner_last_invoice_date.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: partner_last_invoice_date
+#: model_terms:ir.ui.view,arch_db:partner_last_invoice_date.view_partner_property_form
+msgid "Invoices"
+msgstr ""
+
+#. module: partner_last_invoice_date
+#: model:ir.model.fields,field_description:partner_last_invoice_date.field_res_partner__last_bill_date
+#: model:ir.model.fields,field_description:partner_last_invoice_date.field_res_users__last_bill_date
+msgid "Last Bill Date"
+msgstr ""
+
+#. module: partner_last_invoice_date
+#: model:ir.model.fields,field_description:partner_last_invoice_date.field_res_partner__last_invoice_date
+#: model:ir.model.fields,field_description:partner_last_invoice_date.field_res_users__last_invoice_date
+msgid "Last Invoice Date"
+msgstr ""
