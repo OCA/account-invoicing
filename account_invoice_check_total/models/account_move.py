@@ -28,7 +28,7 @@ class AccountMove(models.Model):
                 invoice.check_total - invoice.amount_total
             )
 
-    def action_post(self):
+    def _check_verification_total(self):
         for inv in self:
             if (
                 self.env.user.has_group(GROUP_AICT)
@@ -61,6 +61,9 @@ class AccountMove(models.Model):
                         ),
                     }
                 )
+
+    def action_post(self):
+        self._check_verification_total()
         return super().action_post()
 
     @api.model

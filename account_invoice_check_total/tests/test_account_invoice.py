@@ -1,6 +1,7 @@
 # Copyright 2016 Acsone SA/NV
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from odoo import fields
 from odoo.exceptions import ValidationError
 from odoo.tests import Form, TransactionCase
 
@@ -34,3 +35,27 @@ class TestAccountInvoice(TransactionCase):
         self.assertAlmostEqual(self.invoice.check_total_display_difference, -1.80)
         with self.assertRaises(ValidationError):
             self.invoice.action_post()
+
+    def test_batch_confirmation_checks_total(self):
+        self.invoice.invoice_date = fields.Date.context_today(self.invoice)
+        valid_invoice = self.invoice.copy(
+            {
+                "check_total": self.invoice.amount_total,
+                "invoice_date": self.invoice.invoice_date,
+            }
+        )
+        invoices = valid_invoice | self.invoice
+        wizard = (
+            self.env["validate.account.move"]
+            .with_context(active_model="account.move", active_ids=invoices.ids)
+            .create({})
+        )
+
+        self.assertEqual(wizard.move_ids, invoices)
+        with self.assertRaises(ValidationError):
+            wizard.validate_move()
+        self.assertEqual(invoices.mapped("state"), ["draft", "draft"])
+
+        self.invoice.invoice_line_ids.price_unit = self.invoice.check_total
+        wizard.validate_move()
+        self.assertEqual(invoices.mapped("state"), ["posted", "posted"])
