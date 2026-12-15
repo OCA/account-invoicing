@@ -6,430 +6,522 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid ""
 "<span class=\"o_form_label\" style=\"font-weight:bolder;\" "
 "invisible=\"1\">Actions:</span>"
 msgstr ""
+"<span class=\"o_form_label\" style=\"font-weight:bolder;\" invisible=\"1\">"
+"Accións:</span>"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid ""
 "<span class=\"o_form_label\" style=\"font-weight:bolder;\" "
 "invisible=\"1\">Sort by:</span>"
 msgstr ""
+"<span class=\"o_form_label\" style=\"font-weight:bolder;\" invisible=\"1\">"
+"Ordenar por:</span>"
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__account_id
+#, fuzzy
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #. module: account_invoice_clearing
 #: model:ir.model,name:account_invoice_clearing.model_account_invoice_clearing_lines_wizard
+#, fuzzy
 msgid "Account Invoice Clearing Lines Wizard"
-msgstr ""
+msgstr "Asistente de compensación de liñas de facturas"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__amount_to_clear
+#, fuzzy
 msgid "Amount To Clear"
-msgstr ""
+msgstr "Importe a compensar"
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
+#, fuzzy
 msgid "Amount to clear cannot be greater than residual amount."
-msgstr ""
+msgstr "O importe a compensar non pode ser superior ao importe residual."
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid ""
 "Are you sure you want to use the selected configuration to clear invoices? "
 "This operation will create a new move and will reconcile every line with its"
 " respective counterpart."
 msgstr ""
+"Está seguro de que quere usar a configuración seleccionada para compensar as "
+"facturas? Esta operación creará un novo asento e conciliará cada liña coa "
+"súa respectiva contrapartida."
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__can_use_line
+#, fuzzy
 msgid "Can Use Line"
-msgstr ""
+msgstr "Pode usar a liña"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__clearing_id
+#, fuzzy
 msgid "Clearing"
-msgstr ""
+msgstr "Compensar"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__amount_to_clear
+#, fuzzy
 msgid "Clearing amount"
-msgstr ""
+msgstr "Importe a compensar"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__commercial_partner_id
+#, fuzzy
 msgid "Commercial Partner"
-msgstr ""
+msgstr "Socio comercial"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__company_currency_id
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__company_currency_id
+#, fuzzy
 msgid "Company Currency"
-msgstr ""
+msgstr "Moeda da empresa"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Create and Concile"
-msgstr ""
+msgstr "Crear e conciliar"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__create_uid
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__create_date
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__credit
+#, fuzzy
 msgid "Credit"
-msgstr ""
+msgstr "Haber"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__date
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__date
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__debit
+#, fuzzy
 msgid "Debit"
-msgstr ""
+msgstr "Debe"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__display_name
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__date_maturity
+#, fuzzy
 msgid "Due Date"
-msgstr ""
+msgstr "Data de vencemento"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Due Date (asc)"
-msgstr ""
+msgstr "Data de vencemento (asc)"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Due Date (desc)"
-msgstr ""
+msgstr "Data de vencemento (desc)"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Fill amounts in order"
-msgstr ""
+msgstr "Encher os importes por orde"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid ""
 "Fills the amount to clear with the residual amount of the invoice until the "
 "total residual amount is zero."
 msgstr ""
+"Enche o importe a compensar co importe residual das facturas ata que o "
+"importe residual total sexa cero."
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__id
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_invoice_clearing
 #: model:ir.actions.server,name:account_invoice_clearing.action_invoice_clearing
+#, fuzzy
 msgid "Invoice Clearing"
-msgstr ""
+msgstr "Compensación de facturas"
 
 #. module: account_invoice_clearing
 #: model:ir.model,name:account_invoice_clearing.model_account_invoice_clearing_wizard
+#, fuzzy
 msgid "Invoice Clearing Wizard"
-msgstr ""
+msgstr "Asistente de compensación de facturas"
 
 #. module: account_invoice_clearing
 #: model:ir.actions.act_window,name:account_invoice_clearing.action_account_invoice_clearing_wizard
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.view_move_form
+#, fuzzy
 msgid "Invoice clearing"
-msgstr ""
+msgstr "Compensación de facturas"
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
+#, fuzzy
 msgid "Invoices must be from the same commercial partner."
-msgstr ""
+msgstr "As facturas deben ser do mesmo socio comercial."
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
+#, fuzzy
 msgid "Invoices must be of the same type."
-msgstr ""
+msgstr "As facturas deben ser do mesmo tipo."
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
+#, fuzzy
 msgid "Invoices must belong to the same company."
-msgstr ""
+msgstr "As facturas deben pertencer á mesma empresa."
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__invoice_ids
+#, fuzzy
 msgid "Invoices/Bills"
-msgstr ""
+msgstr "Facturas"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,help:account_invoice_clearing.field_account_invoice_clearing_wizard__preview_move_data
+#, fuzzy
 msgid "JSON value of the data to be displayed in the previewer"
-msgstr ""
+msgstr "Valor JSON dos datos que se mostrarán na vista previa"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,help:account_invoice_clearing.field_account_invoice_clearing_wizard__move_data
+#, fuzzy
 msgid "JSON value of the moves to be created"
-msgstr ""
+msgstr "Valor JSON dos movementos que se van crear"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__journal_id
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: account_invoice_clearing
 #: model:ir.model,name:account_invoice_clearing.model_account_move
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__invoice_id
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__name
+#, fuzzy
 msgid "Label"
-msgstr ""
+msgstr "Etiqueta"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__write_uid
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__write_date
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__line_ids
+#, fuzzy
 msgid "Lines"
-msgstr ""
+msgstr "Liñas"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__move_data
+#, fuzzy
 msgid "Move Data"
-msgstr ""
+msgstr "Datos do movemento"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__move_line_id
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__move_line_ids
+#, fuzzy
 msgid "Move Line"
-msgstr ""
+msgstr "Liña de movemento"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Move Lines to clear"
-msgstr ""
+msgstr "Apuntamentos a compensar"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Move Lines to use for clearing"
-msgstr ""
+msgstr "Apuntamentos para utilizar na compensación"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__move_name
+#, fuzzy
 msgid "Move Name"
-msgstr ""
+msgstr "Nome do movemento"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__move_type
+#, fuzzy
 msgid "Move Type"
-msgstr ""
+msgstr "Tipo de movemento"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Move and Move lines texts"
-msgstr ""
+msgstr "Textos para o movemento e os apuntamentos de compensación"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Move general configuration"
-msgstr ""
+msgstr "Configuración xeral do movemento de compensación"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,help:account_invoice_clearing.field_account_invoice_clearing_wizard__move_name
+#, fuzzy
 msgid "Name of the move generated by this wizard"
-msgstr ""
+msgstr "Referencia do movemento de compensación"
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__move_line_prefix
+#, fuzzy
 msgid "Prefix for move lines"
-msgstr ""
+msgstr "Prefixo para os apuntamentos de compensación"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,help:account_invoice_clearing.field_account_invoice_clearing_wizard__move_line_prefix
+#, fuzzy
 msgid ""
 "Prefix to be used in the name of the move lines generated by this wizard"
 msgstr ""
+"Prefixo que se utilizará no nome dos apuntamentos xerados por este asistente"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_wizard__preview_move_data
+#, fuzzy
 msgid "Preview Move Data"
-msgstr ""
+msgstr "Vista previa de datos de movemento"
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
+#, fuzzy
 msgid "Preview of the clearing move related to %s"
-msgstr ""
+msgstr "Previsualización do movemento de compensación relacionado con %s"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Removes all lines and adds all available move lines again."
 msgstr ""
+"Elimina todas as liñas e volve engadir todas as liñas dispoñibles para a "
+"compensación."
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Reset lines"
-msgstr ""
+msgstr "Reiniciar liñas"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__amount_residual
+#, fuzzy
 msgid "Residual Amount"
-msgstr ""
+msgstr "Importe residual"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Residual Amount (asc)"
-msgstr ""
+msgstr "Importe residual (asc)"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Residual Amount (desc)"
-msgstr ""
+msgstr "Importe residual (desc)"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Residual Amount Total (Signed)"
-msgstr ""
+msgstr "Total do importe residual (con signo)"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Residual Amount to clear (Signed)"
-msgstr ""
+msgstr "Importe residual a compensar (con signo)"
 
 #. module: account_invoice_clearing
 #. odoo-python
 #: code:addons/account_invoice_clearing/wizards/account_invoice_clearing_wizard.py:0
+#, fuzzy
 msgid "Resulting Clearing Move"
-msgstr ""
+msgstr "Movemento de compensación resultante"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Resulting move will not be fully reconciled."
-msgstr ""
+msgstr "O movemento resultante non conciliará completamente as facturas."
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,field_description:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Sorts the invoices by date due ascending."
-msgstr ""
+msgstr "Ordena as liñas das facturas por data de vencemento ascendente."
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Sorts the invoices by date due descending."
-msgstr ""
+msgstr "Ordena as liñas das facturas por data de vencemento descendente."
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Sorts the invoices by residual amount ascending."
-msgstr ""
+msgstr "Ordena as liñas das facturas por importe residual ascendente."
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Sorts the invoices by residual amount descending."
-msgstr ""
+msgstr "Ordena as liñas das facturas por importe residual descendente."
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "The following Journal Entries will be generated"
-msgstr ""
+msgstr "Xeraranse os seguintes asentos contables"
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,help:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__amount_residual
+#, fuzzy
 msgid ""
 "The residual amount on a journal item expressed in the company currency."
-msgstr ""
+msgstr "O importe residual nun apunte contable expresado na moeda da empresa."
 
 #. module: account_invoice_clearing
 #: model:ir.model.fields,help:account_invoice_clearing.field_account_invoice_clearing_lines_wizard__date_maturity
+#, fuzzy
 msgid ""
 "This field is used for payable and receivable journal entries. You can put "
 "the limit date for the payment of this line."
 msgstr ""
+"Este campo utilízase nos asentos contables a pagar e a cobrar. Pode "
+"establecer a data límite para o pagamento desta liña."
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Total Amount Residual (Signed)"
-msgstr ""
+msgstr "Total do importe residual (con signo)"
 
 #. module: account_invoice_clearing
 #: model_terms:ir.ui.view,arch_db:account_invoice_clearing.account_invoice_clearing_wizard_form_view
+#, fuzzy
 msgid "Use"
-msgstr ""
+msgstr "Uso"
