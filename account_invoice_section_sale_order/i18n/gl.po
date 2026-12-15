@@ -6,112 +6,138 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_invoice_section_sale_order
 #: model:res.groups,name:account_invoice_section_sale_order.group_sale_order_invoice_section_name
+#, fuzzy
 msgid "Allow customization of invoice section name from sale order"
 msgstr ""
+"Permite a personalización do nome da sección da factura desde un pedido de "
+"venda"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model,name:account_invoice_section_sale_order.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model,name:account_invoice_section_sale_order.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model,name:account_invoice_section_sale_order.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: account_invoice_section_sale_order
 #: model_terms:ir.ui.view,arch_db:account_invoice_section_sale_order.view_partner_property_form
+#, fuzzy
 msgid "Custom section name on invoice"
-msgstr ""
+msgstr "Nome de sección personalizado na factura"
 
 #. module: account_invoice_section_sale_order
 #: model_terms:ir.ui.view,arch_db:account_invoice_section_sale_order.res_config_settings_view_form
+#, fuzzy
 msgid "Customize section names when invoicing from sale orders"
-msgstr ""
+msgstr "Personalice os nomes das seccións cando factura desde pedidos de venda"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model.fields,help:account_invoice_section_sale_order.field_res_company__invoice_section_grouping
 #: model:ir.model.fields,help:account_invoice_section_sale_order.field_res_config_settings__invoice_section_grouping
+#, fuzzy
 msgid "Defines object used to group invoice lines"
-msgstr ""
+msgstr "Define o obxecto usado para agrupar as liñas de factura"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model.fields.selection,name:account_invoice_section_sale_order.selection__res_company__invoice_section_grouping__sale_order
+#, fuzzy
 msgid "Group by sale Order"
-msgstr ""
+msgstr "Agrupar por pedido de venda"
 
 #. module: account_invoice_section_sale_order
 #: model_terms:ir.ui.view,arch_db:account_invoice_section_sale_order.res_config_settings_view_form
+#, fuzzy
 msgid "Grouping object"
-msgstr ""
+msgstr "Obxecto de agrupación"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model.fields,field_description:account_invoice_section_sale_order.field_res_company__invoice_section_grouping
 #: model:ir.model.fields,field_description:account_invoice_section_sale_order.field_res_config_settings__invoice_section_grouping
+#, fuzzy
 msgid "Invoice Section Grouping"
-msgstr ""
+msgstr "Agrupación de sección de factura"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model.fields,field_description:account_invoice_section_sale_order.field_res_company__invoice_section_name_scheme
 #: model:ir.model.fields,field_description:account_invoice_section_sale_order.field_res_config_settings__invoice_section_name_scheme
 #: model:ir.model.fields,field_description:account_invoice_section_sale_order.field_res_partner__invoice_section_name_scheme
 #: model:ir.model.fields,field_description:account_invoice_section_sale_order.field_res_users__invoice_section_name_scheme
+#, fuzzy
 msgid "Invoice Section Name Scheme"
-msgstr ""
+msgstr "Esquema do nome da sección"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model,name:account_invoice_section_sale_order.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model,name:account_invoice_section_sale_order.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_invoice_section_sale_order
 #: model_terms:ir.ui.view,arch_db:account_invoice_section_sale_order.res_config_settings_view_form
+#, fuzzy
 msgid "Naming scheme"
-msgstr ""
+msgstr "Esquema de nome"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model,name:account_invoice_section_sale_order.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: account_invoice_section_sale_order
 #: model_terms:ir.ui.view,arch_db:account_invoice_section_sale_order.res_config_settings_view_form
+#, fuzzy
 msgid "Section names"
-msgstr ""
+msgstr "Nome das seccións"
 
 #. module: account_invoice_section_sale_order
 #: model:ir.model.fields,help:account_invoice_section_sale_order.field_res_company__invoice_section_name_scheme
 #: model:ir.model.fields,help:account_invoice_section_sale_order.field_res_config_settings__invoice_section_name_scheme
 #: model:ir.model.fields,help:account_invoice_section_sale_order.field_res_partner__invoice_section_name_scheme
 #: model:ir.model.fields,help:account_invoice_section_sale_order.field_res_users__invoice_section_name_scheme
+#, fuzzy
 msgid ""
 "This is the name of the sections on invoices when generated from sales "
 "orders. Keep empty to use default. You can use a python expression with the "
 "'object' (representing sale order) and 'time' variables."
 msgstr ""
+"Este é o nome das seccións nas facturas que se xeran a partir de pedidos de "
+"venda. Manteña o campo baleiro para usar o valor predeterminado. Pode usar "
+"unha expresión python con 'object' (que representa o pedido de venda) e "
+"'time' como variables."
 
 #. module: account_invoice_section_sale_order
 #. odoo-python
 #: code:addons/account_invoice_section_sale_order/models/account_move.py:0
+#, fuzzy
 msgid "Unrecognized invoice_section_grouping"
-msgstr ""
+msgstr "invoice_section_grouping non recoñecido"
