@@ -6,109 +6,130 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_manual_currency
 #. odoo-python
 #: code:addons/account_manual_currency/models/account_move.py:0
+#, fuzzy
 msgid "%(company_currency_name)s per 1 %(rate_currency_name)s"
-msgstr ""
+msgstr "%(company_currency_name)s por 1 %(rate_currency_name)s"
 
 #. module: account_manual_currency
 #. odoo-python
 #: code:addons/account_manual_currency/models/account_move.py:0
+#, fuzzy
 msgid "%(rate_currency_name)s per 1 %(company_currency_name)s"
-msgstr ""
+msgstr "%(rate_currency_name)s por 1 %(company_currency_name)s"
 
 #. module: account_manual_currency
 #: model_terms:ir.ui.view,arch_db:account_manual_currency.view_move_form
+#, fuzzy
 msgid "<i title=\"Update Currency\" class=\"fa fa-fw fa-refresh\"/>"
-msgstr ""
+msgstr "<i title=\"Actualizar a divisa\" class=\"fa fa-fw fa-refresh\"/>"
 
 #. module: account_manual_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_bank_statement_line__currency_diff
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_move__currency_diff
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_payment_register__currency_diff
+#, fuzzy
 msgid "Currency Diff"
-msgstr ""
+msgstr "Diferenza de divisa"
 
 #. module: account_manual_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_bank_statement_line__is_manual
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_move__is_manual
+#, fuzzy
 msgid "Is Manual"
-msgstr ""
+msgstr "É manual"
 
 #. module: account_manual_currency
 #: model:ir.model,name:account_manual_currency.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_manual_currency
 #: model:ir.model,name:account_manual_currency.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_manual_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_bank_statement_line__manual_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_move__manual_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_payment_register__manual_currency
+#, fuzzy
 msgid "Manual Currency"
-msgstr ""
+msgstr "Divisa manual"
 
 #. module: account_manual_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_bank_statement_line__manual_currency_rate
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_move__manual_currency_rate
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_payment_register__manual_currency_rate
+#, fuzzy
 msgid "Manual Currency Rate"
-msgstr ""
+msgstr "Tipo de cambio manual"
 
 #. module: account_manual_currency
 #: model_terms:ir.ui.view,arch_db:account_manual_currency.view_move_form
+#, fuzzy
 msgid "Opened"
-msgstr ""
+msgstr "Aberto"
 
 #. module: account_manual_currency
 #: model:ir.model,name:account_manual_currency.model_account_payment_register
+#, fuzzy
 msgid "Pay"
-msgstr ""
+msgstr "Pagar"
 
 #. module: account_manual_currency
 #. odoo-python
 #: code:addons/account_manual_currency/models/account_move.py:0
+#, fuzzy
 msgid "Rate currency can refresh state draft only."
-msgstr ""
+msgstr "O tipo de cambio só se pode actualizar en estado de borrador."
 
 #. module: account_manual_currency
 #: model:ir.model.fields,help:account_manual_currency.field_account_bank_statement_line__manual_currency_rate
 #: model:ir.model.fields,help:account_manual_currency.field_account_move__manual_currency_rate
 #: model:ir.model.fields,help:account_manual_currency.field_account_payment_register__manual_currency_rate
+#, fuzzy
 msgid ""
 "Set new currency rate to apply on the invoice\n"
 ".This rate will be taken in order to convert amounts between the currency on the purchase order and last currency"
 msgstr ""
+"Estableza un novo tipo de cambio para aplicar na factura\n"
+".Este tipo de cambio tomarase para converter os importes entre a divisa do "
+"pedido de compra e a última divisa"
 
 #. module: account_manual_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_bank_statement_line__total_company_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_move__total_company_currency
+#, fuzzy
 msgid "Total Company Currency"
-msgstr ""
+msgstr "Total na moeda da empresa"
 
 #. module: account_manual_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_bank_statement_line__type_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_move__type_currency
 #: model:ir.model.fields,field_description:account_manual_currency.field_account_payment_register__type_currency
+#, fuzzy
 msgid "Type Currency"
-msgstr ""
+msgstr "Tipo de divisa"
 
 #. module: account_manual_currency
 #. odoo-python
 #: code:addons/account_manual_currency/wizard/account_payment_register.py:0
+#, fuzzy
 msgid ""
 "You can only register payments for moves with the same manual currency."
-msgstr ""
+msgstr "Só pode rexistrar pagamentos de asentos coa mesma divisa manual."
