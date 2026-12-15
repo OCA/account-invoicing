@@ -43,11 +43,19 @@ class TestInvoiceDiscountDisplayCommon(BaseCommon):
             }
         )
         cls.tax_tax = cls.env["account.tax"]
+        # tax_group_id is required and is only found automatically when a
+        # chart of accounts matching the company country is loaded
+        cls.tax_group = cls.env["account.tax.group"].search([], limit=1)
+        if not cls.tax_group:
+            cls.tax_group = cls.env["account.tax.group"].create(
+                {"name": "Test Tax Group"}
+            )
         cls.tax_25 = cls.tax_tax.create(
             {
                 "amount": 25,
                 "amount_type": "percent",
                 "name": "Tax 25%",
+                "tax_group_id": cls.tax_group.id,
             }
         )
         cls.tax_15 = cls.tax_tax.create(
@@ -55,6 +63,7 @@ class TestInvoiceDiscountDisplayCommon(BaseCommon):
                 "amount": 15,
                 "amount_type": "percent",
                 "name": "Tax 15%",
+                "tax_group_id": cls.tax_group.id,
             }
         )
         invoice_line_data = [
