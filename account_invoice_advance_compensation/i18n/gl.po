@@ -6,407 +6,493 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_invoice_advance_compensation
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.view_move_form_inherit
+#, fuzzy
 msgid ""
 "<strong>Advance Available:</strong> You can compensate advance payments for "
 "this invoice."
 msgstr ""
+"<strong>Anticipos dispoñibles:</strong> Pode compensar os pagamentos "
+"anticipados desta factura."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move_line.py:0
+#, fuzzy
 msgid "Account '%s' must allow reconciliation."
-msgstr ""
+msgstr "A conta '%s' debe permitir a conciliación."
 
 #. module: account_invoice_advance_compensation
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "Advance Compensation"
-msgstr ""
+msgstr "Compensación de anticipos"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__advance_line_id
+#, fuzzy
 msgid "Advance Line"
-msgstr ""
+msgstr "Liña de anticipo"
 
 #. module: account_invoice_advance_compensation
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "Advance Payment"
-msgstr ""
+msgstr "Pagamento anticipado"
 
 #. module: account_invoice_advance_compensation
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.view_account_journal_form_inherit
+#, fuzzy
 msgid "Advance Settings"
-msgstr ""
+msgstr "Axustes de anticipos"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Advance compensation for %s"
-msgstr ""
+msgstr "Compensación de anticipos para %s"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Advance compensation from %s"
-msgstr ""
+msgstr "Compensación de anticipos desde %s"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move.py:0
+#, fuzzy
 msgid "Advance compensation is only available for invoices and bills."
 msgstr ""
+"A compensación de anticipos só está dispoñible para facturas de cliente e de "
+"provedor."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move.py:0
+#, fuzzy
 msgid "Advance compensation requires an invoice with a partner."
-msgstr ""
+msgstr "A compensación de anticipos require unha factura cunha empresa."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Amount %(amount).2f exceeds advance residual %(residual).2f."
-msgstr ""
+msgstr "O importe %(amount).2f supera o pendente do anticipo %(residual).2f."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Amount %(amount).2f exceeds invoice residual %(residual).2f."
-msgstr ""
+msgstr "O importe %(amount).2f supera o pendente da factura %(residual).2f."
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__available_advance_line_ids
+#, fuzzy
 msgid "Available Advance Line"
-msgstr ""
+msgstr "Liña de anticipo dispoñible"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__advance_balance
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "Available Balance"
-msgstr ""
+msgstr "Saldo dispoñible"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__available_advance_line_ids
+#, fuzzy
 msgid "Available advance lines for compensation"
-msgstr ""
+msgstr "Liñas de anticipo dispoñibles para compensar"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move_line.py:0
+#, fuzzy
 msgid "Balance: %s"
-msgstr ""
+msgstr "Saldo: %s"
 
 #. module: account_invoice_advance_compensation
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_journal__is_advance_journal
+#, fuzzy
 msgid "Check this box if this journal is for compensation advances"
-msgstr ""
+msgstr "Marque esta caixa se este diario é para anticipos de compensación"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move.py:0
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.view_move_form_inherit
+#, fuzzy
 msgid "Compensate Advance"
-msgstr ""
+msgstr "Compensar anticipo"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__amount
+#, fuzzy
 msgid "Compensation Amount"
-msgstr ""
+msgstr "Importe da compensación"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__date
+#, fuzzy
 msgid "Compensation Date"
-msgstr ""
+msgstr "Data da compensación"
 
 #. module: account_invoice_advance_compensation
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "Compensation Details"
-msgstr ""
+msgstr "Detalles da compensación"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Compensation amount must be greater than zero."
-msgstr ""
+msgstr "O importe da compensación debe ser maior que cero."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Compensation for %s"
-msgstr ""
+msgstr "Compensación de %s"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Compensation is available only for customer invoices and vendor bills."
 msgstr ""
+"A compensación só está dispoñible para facturas de cliente e facturas de "
+"provedor."
 
 #. module: account_invoice_advance_compensation
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move_line.py:0
+#, fuzzy
 msgid "Date: %s"
-msgstr ""
+msgstr "Data: %s"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_bank_statement_line__advance_invoice
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_move__advance_invoice
+#, fuzzy
 msgid "Has Advance Payments"
-msgstr ""
+msgstr "Ten pagamentos anticipados"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_bank_statement_line__advance_invoice
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_move__advance_invoice
+#, fuzzy
 msgid "Indicates whether this invoice has eligible advance payments available"
-msgstr ""
+msgstr "Indica se esta factura ten pagamentos anticipados elixibles dispoñibles"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__move_id
+#, fuzzy
 msgid "Invoice"
-msgstr ""
+msgstr "Factura"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model,name:account_invoice_advance_compensation.model_account_invoice_advance_compensation_wizard
+#, fuzzy
 msgid "Invoice Advance Compensation Wizard"
-msgstr ""
+msgstr "Asistente de compensación de anticipos de facturas"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__invoice_line_id
+#, fuzzy
 msgid "Invoice Line"
-msgstr ""
+msgstr "Liña de factura"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Invoice is required to create compensation."
-msgstr ""
+msgstr "Cómpre unha factura para crear a compensación."
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__move_id
+#, fuzzy
 msgid "Invoice to be compensated with an advance."
-msgstr ""
+msgstr "Factura que se vai compensar cun anticipo."
 
 #. module: account_invoice_advance_compensation
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.view_account_journal_form_inherit
+#, fuzzy
 msgid "Is Advance Journal"
-msgstr ""
+msgstr "É diario de anticipos"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_journal__is_advance_journal
+#, fuzzy
 msgid "Is Compensation Advance Journal"
-msgstr ""
+msgstr "É diario de anticipos de compensación"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model,name:account_invoice_advance_compensation.model_account_journal
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__journal_id
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Journal '%s' is not configured for advance compensation."
-msgstr ""
+msgstr "O diario '%s' non está configurado para a compensación de anticipos."
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model,name:account_invoice_advance_compensation.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model,name:account_invoice_advance_compensation.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,field_description:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move_line.py:0
+#, fuzzy
 msgid "Line '%(line)s' has no open residual amount to be compensated."
-msgstr ""
+msgstr "A liña '%(line)s' non ten importe pendente aberto para compensar."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move_line.py:0
+#, fuzzy
 msgid ""
 "Line '%(line)s' uses account '%(account)s'. Only prepayment accounts are "
 "valid for advance compensation."
 msgstr ""
+"A liña '%(line)s' usa a conta '%(account)s'. Só as contas de pagamento "
+"anticipado son válidas para a compensación de anticipos."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move_line.py:0
+#, fuzzy
 msgid ""
 "Line '%(line)s' uses account '%(account)s'. Only receivable or payable lines"
 " can be compensated."
 msgstr ""
+"A liña '%(line)s' usa a conta '%(account)s'. Só se poden compensar as liñas "
+"a cobrar ou a pagar."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move_line.py:0
+#, fuzzy
 msgid "Line '%s' does not belong to an invoice or bill."
-msgstr ""
+msgstr "A liña '%s' non pertence a unha factura de cliente nin de provedor."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move_line.py:0
+#, fuzzy
 msgid "Line '%s' has no open residual amount."
-msgstr ""
+msgstr "A liña '%s' non ten importe pendente aberto."
 
 #. module: account_invoice_advance_compensation
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.view_account_journal_form_inherit
+#, fuzzy
 msgid "Mark this journal for advance payment compensation"
-msgstr ""
+msgstr "Marcar este diario para a compensación de pagamentos anticipados"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/models/account_move.py:0
+#, fuzzy
 msgid "No open prepayment entries were found for partner '%(partner)s'."
 msgstr ""
+"Non se atoparon asentos de pagamento anticipado abertos para a empresa '%"
+"(partner)s'."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Only posted invoices and bills can be compensated."
-msgstr ""
+msgstr "Só se poden compensar as facturas de cliente e de provedor publicadas."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Reconciliation failed for invoice '%(invoice)s': %(error)s"
-msgstr ""
+msgstr "Fallou a conciliación da factura '%(invoice)s': %(error)s"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Select a journal for the compensation entry."
-msgstr ""
+msgstr "Seleccione un diario para o asento de compensación."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Select the advance line to apply."
-msgstr ""
+msgstr "Seleccione a liña de anticipo que se vai aplicar."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Select the invoice line that will be compensated."
-msgstr ""
+msgstr "Seleccione a liña da factura que se vai compensar."
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__advance_line_id
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "The advance line to be used for compensation"
-msgstr ""
+msgstr "A liña de anticipo que se vai usar para a compensación"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__amount
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "The amount to be compensated"
-msgstr ""
+msgstr "O importe a compensar"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__advance_balance
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "The available balance in the selected advance line"
-msgstr ""
+msgstr "O saldo dispoñible na liña de anticipo seleccionada"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "The compensation entry must be posted before reconciliation."
-msgstr ""
+msgstr "O asento de compensación debe estar publicado antes da conciliación."
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__currency_id
+#, fuzzy
 msgid "The currency of the compensation"
-msgstr ""
+msgstr "A moeda da compensación"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__date
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "The date of the compensation"
-msgstr ""
+msgstr "A data da compensación"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__invoice_line_id
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "The invoice line to be compensated"
-msgstr ""
+msgstr "A liña de factura a compensar"
 
 #. module: account_invoice_advance_compensation
 #: model:ir.model.fields,help:account_invoice_advance_compensation.field_account_invoice_advance_compensation_wizard__journal_id
 #: model_terms:ir.ui.view,arch_db:account_invoice_advance_compensation.account_invoice_advance_compensation_wizard_view_form
+#, fuzzy
 msgid "The journal to be used for the compensation entry"
-msgstr ""
+msgstr "O diario que se vai usar para o asento de compensación"
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "The selected advance line belongs to a different partner."
-msgstr ""
+msgstr "A liña de anticipo seleccionada pertence a outro contacto."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "The selected invoice line does not belong to invoice '%s'."
-msgstr ""
+msgstr "A liña de factura seleccionada non pertence á factura '%s'."
 
 #. module: account_invoice_advance_compensation
 #. odoo-python
 #: code:addons/account_invoice_advance_compensation/wizard/compensation_wizard.py:0
+#, fuzzy
 msgid "Unable to identify generated compensation lines for reconciliation."
 msgstr ""
+"Non foi posible identificar as liñas de compensación xeradas para a "
+"conciliación."
