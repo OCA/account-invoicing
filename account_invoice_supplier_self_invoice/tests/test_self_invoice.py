@@ -2,8 +2,11 @@
 # Copyright 2022 - Moduon
 # License AGPL-3.0 or later (https://www.gnuorg/licenses/agpl.html).
 
+from lxml import etree
+
 from odoo.exceptions import UserError
 from odoo.tests import Form, common
+from odoo.tools.safe_eval import safe_eval
 
 
 class TestSelfInvoice(common.TransactionCase):
@@ -173,3 +176,18 @@ class TestSelfInvoice(common.TransactionCase):
         self.assertFalse(self.invoice.set_self_invoice)
         with self.assertRaises(UserError):
             self._check_sendable(self.invoice)
+
+    def test_send_button_visible_after_sent(self):
+        """Self-bills can be sent again after the draft was already sent."""
+        move = self._prepare_sendable_self_invoice()
+        move.is_move_sent = True  # Draft sent to the supplier for review
+        move.action_post()
+        arch = move.get_view(self.env.ref("account.view_move_form").id)["arch"]
+        button = etree.fromstring(arch).xpath(
+            "//button[@name='action_invoice_sent']"
+            "[contains(@invisible, 'set_self_invoice')]"
+        )
+        self.assertEqual(len(button), 1)
+        with Form(move) as form:
+            hidden = safe_eval(button[0].get("invisible"), form._get_eval_context())
+        self.assertFalse(hidden)

@@ -50,7 +50,7 @@
                     name="action_invoice_sent"
                     type="object"
                     string="Send"
-                    invisible="state == 'cancel' or is_move_sent or not set_self_invoice"
+                    invisible="state == 'cancel' or not set_self_invoice"
                     class="oe_highlight"
                     data-hotkey="y"
                 />
