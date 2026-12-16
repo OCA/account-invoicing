@@ -112,3 +112,6 @@ class TestAccountInvoiceSupplierRefUnique(AccountTestInvoicingCommon):
     def test_reverse_moves_robustness(self):
         res = self.invoice._reverse_moves()
         self.assertTrue(res.is_purchase_document(include_receipts=True))
+        self.assertEqual(res.ref, "")
+        res = self.invoice._reverse_moves([{"ref": "ABC123-R"}])
+        self.assertEqual(res.ref, "ABC123-R")

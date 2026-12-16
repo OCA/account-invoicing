@@ -57,24 +57,10 @@ class AccountMove(models.Model):
         if not self.ref:
             self.ref = self.supplier_invoice_number
 
-    def _reverse_moves(self, default_values_list=None, cancel=False):
-        # OVERRIDE
-        if default_values_list:
-            for move, default_values in zip(self, default_values_list, strict=False):
-                if (
-                    move
-                    and move.is_purchase_document(include_receipts=True)
-                    and default_values.get("ref")
-                ):
-                    default_values.update({"ref": ""})
-        return super()._reverse_moves(
-            default_values_list=default_values_list, cancel=cancel
-        )
-
     def copy(self, default=None):
         """
         The unique vendor invoice number is not copied in vendor bills
         """
         if self.is_purchase_document(include_receipts=True):
-            default = dict(default or {}, ref="")
+            default = dict({"ref": ""}, **(default or {}))
         return super().copy(default)
