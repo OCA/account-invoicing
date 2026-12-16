@@ -3,7 +3,7 @@
 {
     "name": "Sale Credit Note Reversal",
     "summary": """Allow to revert a credit note""",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Sales",
     "website": "https://github.com/OCA/account-invoicing",
     "author": "ForgeFlow, Odoo Community Association (OCA)",

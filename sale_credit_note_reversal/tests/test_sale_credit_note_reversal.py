@@ -8,55 +8,64 @@ from odoo.addons.base.tests.common import BaseCommon
 
 @tagged("post_install", "-at_install")
 class TestSaleCreditNoteReversal(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.product = cls.env["product.product"].create({"name": "test_product"})
-        cls.order = cls.env["sale.order"].create(
-            {
-                "partner_id": cls.partner.id,
-                "order_line": [
-                    Command.create(
-                        {
-                            "name": cls.product.name,
-                            "product_id": cls.product.id,
-                            "product_uom_qty": 5,
-                            "product_uom_id": cls.product.uom_id.id,
-                            "price_unit": 1000.00,
-                        }
-                    ),
-                ],
-            }
-        )
-        cls.order.action_confirm()
-        cls.order.order_line[0].write({"qty_delivered": 5.0})
-        cls.order._create_invoices()
-        cls.invoice = cls.order.invoice_ids[0]
-        cls.invoice.action_post()
+        cls.orders = cls.env["sale.order"]
+        for _i in range(3):
+            order = cls.env["sale.order"].create(
+                {
+                    "partner_id": cls.partner.id,
+                    "order_line": [
+                        Command.create(
+                            {
+                                "product_id": cls.product.id,
+                                "product_uom_qty": 5,
+                                "price_unit": 1000.00,
+                            }
+                        ),
+                    ],
+                }
+            )
+            order.action_confirm()
+            order.order_line.write({"qty_delivered": 5.0})
+            order._create_invoices()
+            order.invoice_ids.action_post()
+            cls.orders |= order
 
-    def move_reversal_wiz(self, move):
+    def _reverse(self, moves):
+        res_model = "account.move.reversal"
+        if len(moves) == 1:
+            res_model = moves.action_reverse()["res_model"]
         wizard = (
-            self.env["account.move.reversal"]
-            .with_context(active_model="account.move", active_ids=[move.id])
-            .create({"journal_id": move.journal_id.id})
+            self.env[res_model]
+            .with_context(active_model="account.move", active_ids=moves.ids)
+            .create({"journal_id": moves[0].journal_id.id})
         )
-        return wizard
+        action = wizard.reverse_moves()
+        reversals = wizard.new_move_ids
+        self.assertEqual(len(reversals), len(moves), action)
+        reversals.action_post()
+        return reversals
 
-    def test_reversal_linked_to_order(self):
-        """
-        Revert the credit note and check the it is linked to the sales order.
-        """
-        self.assertEqual(self.order.order_line[0].qty_invoiced, 5.0)
-        reversal_wizard = self.move_reversal_wiz(self.invoice)
-        credit_note = self.env["account.move"].browse(
-            reversal_wizard.reverse_moves()["res_id"]
-        )
-        credit_note.action_post()
-        self.assertEqual(self.order.order_line[0].qty_invoiced, 0.0)
-        second_reversal_wizard = self.move_reversal_wiz(credit_note)
-        second_invoice = self.env["account.move"].browse(
-            second_reversal_wizard.reverse_moves()["res_id"]
-        )
-        second_invoice.action_post()
-        self.assertEqual(len(self.order.invoice_ids), 3.0)
-        self.assertEqual(self.order.order_line[0].qty_invoiced, 5.0)
+    def test_revert_credit_note_linked_to_orders(self):
+        """Reverting posted credit notes (one, then several at once) gives
+        customer invoices counted in the sales orders."""
+        for orders in (self.orders[0], self.orders[1:]):
+            with self.subTest(orders=len(orders)):
+                invoices = orders.invoice_ids.filtered(
+                    lambda m: m.move_type == "out_invoice" and m.state == "posted"
+                )
+                credit_notes = self._reverse(invoices)
+                self.assertEqual(set(credit_notes.mapped("move_type")), {"out_refund"})
+                self.assertEqual(
+                    orders.order_line.mapped("qty_invoiced"), [0.0] * len(orders)
+                )
+                new_invoices = self._reverse(credit_notes)
+                self.assertEqual(set(new_invoices.mapped("move_type")), {"out_invoice"})
+                self.assertEqual(
+                    orders.order_line.mapped("qty_invoiced"), [5.0] * len(orders)
+                )
