@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="form_view_account_move_reversal_inherit_credit_note" model="ir.ui.view">
         <field name="name">form.view.account.move.reversal.inherit.credit.note</field>
