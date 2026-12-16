@@ -109,7 +109,7 @@ class TestAccountInvoiceMerge(AccountTestInvoicingCommon):
         )
 
         end_inv = self.inv_model.search(invoice_len_args)
-        single_end_inv = end_inv[-1]
+        single_end_inv = end_inv - start_inv
         self.assertEqual(len(end_inv), 4)
         self.assertEqual(len(single_end_inv.invoice_line_ids), 1)
         self.assertEqual(single_end_inv.invoice_line_ids.quantity, 2.0)
@@ -487,3 +487,75 @@ class TestAccountInvoiceMerge(AccountTestInvoicingCommon):
         for line in purchase_order.order_line:
             self.assertEqual(line.qty_received, 5)
             self.assertEqual(line.qty_invoiced, 4)
+
+    def test_merge_keeps_journal_sequence(self):
+        """Merging draft invoices must not break the journal numbering.
+
+        Draft invoices have no name. If the merged invoice got an empty string
+        as name, the sequence mixin would read it as the last sequence of the
+        journal and restart the numbering from the default format.
+        """
+        posted_invoice = self.init_invoice(
+            "out_invoice",
+            partner=self.partner_a,
+            invoice_date=fields.Date.today(),
+            products=self.product_a,
+        )
+        # A custom format, so a restart cannot fall back on the same numbers
+        posted_invoice.name = "CUST0001"
+        posted_invoice.action_post()
+
+        invoices_info = (self.invoice1 | self.invoice2).do_merge()
+        # Store the merged invoice as if the merge had its own transaction
+        self.env.flush_all()
+        merged_invoice = self.inv_model.browse(list(invoices_info))
+        self.assertIs(merged_invoice.name, False)
+
+        self.invoice5.action_post()
+        self.assertEqual(self.invoice5.name, "CUST0002")
+
+    def _post_and_reset_to_draft(self, invoice):
+        """Post the invoice after a custom numbered one and reset it to draft.
+
+        A draft that was posted before keeps its number, as when a user resets
+        an invoice to draft to merge it.
+        """
+        numbered_invoice = self.init_invoice(
+            "out_invoice",
+            partner=self.partner_b,
+            invoice_date=fields.Date.today(),
+            products=self.product_a,
+        )
+        numbered_invoice.name = "CUST0001"
+        numbered_invoice.action_post()
+        invoice.action_post()
+        invoice.button_draft()
+        self.assertEqual(invoice.name, "CUST0002")
+
+    def test_merge_does_not_concatenate_names(self):
+        """A merged invoice must not get the names of the originals joined.
+
+        Joining an empty name with "CUST0002" gives " CUST0002": the leading
+        space starts a new sequence prefix and the journal numbering restarts.
+        """
+        self._post_and_reset_to_draft(self.invoice2)
+        invoices_info = (self.invoice1 | self.invoice2).do_merge(
+            date_invoice=fields.Date.today()
+        )
+        merged_invoice = self.inv_model.browse(list(invoices_info))
+        self.assertIs(merged_invoice.name, False)
+        merged_invoice.action_post()
+        self.assertEqual(merged_invoice.name, "CUST0003")
+
+    def test_merge_does_not_reuse_name(self):
+        """A merged invoice must not take the name of a cancelled original."""
+        self._post_and_reset_to_draft(self.invoice2)
+        invoices_info = (self.invoice2 | self.invoice1).do_merge(
+            date_invoice=fields.Date.today()
+        )
+        merged_invoice = self.inv_model.browse(list(invoices_info))
+        self.assertIs(merged_invoice.name, False)
+        self.assertEqual(self.invoice2.state, "cancel")
+        self.assertEqual(self.invoice2.name, "CUST0002")
+        merged_invoice.action_post()
+        self.assertEqual(merged_invoice.name, "CUST0003")
