@@ -98,6 +98,11 @@ msgid "Account Move Send"
 msgstr ""
 
 #. module: account_invoice_supplier_self_invoice
+#: model:ir.model,name:account_invoice_supplier_self_invoice.model_account_move_send_batch_wizard
+msgid "Account Move Send Batch Wizard"
+msgstr ""
+
+#. module: account_invoice_supplier_self_invoice
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_bank_statement_line__can_self_invoice
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move__can_self_invoice
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_partner__self_invoice
@@ -150,6 +155,7 @@ msgstr ""
 #. module: account_invoice_supplier_self_invoice
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move__display_name
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move_send__display_name
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move_send_batch_wizard__display_name
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_company__display_name
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_partner__display_name
@@ -165,6 +171,7 @@ msgstr ""
 #. module: account_invoice_supplier_self_invoice
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move__id
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move_send__id
+#: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_account_move_send_batch_wizard__id
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_company__id
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_config_settings__id
 #: model:ir.model.fields,field_description:account_invoice_supplier_self_invoice.field_res_partner__id
@@ -211,6 +218,12 @@ msgstr ""
 #. module: account_invoice_supplier_self_invoice
 #: model_terms:ir.ui.view,arch_db:account_invoice_supplier_self_invoice.external_layout_striped_self_invoice
 msgid "Logo"
+msgstr ""
+
+#. module: account_invoice_supplier_self_invoice
+#. odoo-python
+#: code:addons/account_invoice_supplier_self_invoice/wizards/account_move_send_batch_wizard.py:0
+msgid "Only posted self-bills can be sent in batch: %s"
 msgstr ""
 
 #. module: account_invoice_supplier_self_invoice
@@ -298,6 +311,7 @@ msgstr ""
 
 #. module: account_invoice_supplier_self_invoice
 #: model_terms:ir.ui.view,arch_db:account_invoice_supplier_self_invoice.invoice_supplier_form
+#: model_terms:ir.ui.view,arch_db:account_invoice_supplier_self_invoice.view_in_invoice_tree
 msgid "Send"
 msgstr ""
 
@@ -314,8 +328,20 @@ msgid "Tax ID"
 msgstr ""
 
 #. module: account_invoice_supplier_self_invoice
+#. odoo-python
+#: code:addons/account_invoice_supplier_self_invoice/wizards/account_move_send_batch_wizard.py:0
+msgid "Unposted Self-Bills"
+msgstr ""
+
+#. module: account_invoice_supplier_self_invoice
 #: model_terms:ir.ui.view,arch_db:account_invoice_supplier_self_invoice.res_config_settings_view_form
 msgid "Values set here are company-specific."
+msgstr ""
+
+#. module: account_invoice_supplier_self_invoice
+#. odoo-python
+#: code:addons/account_invoice_supplier_self_invoice/wizards/account_move_send_batch_wizard.py:0
+msgid "View Bills"
 msgstr ""
 
 #. module: account_invoice_supplier_self_invoice

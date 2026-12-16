@@ -84,8 +84,13 @@ class AccountMove(models.Model):
         return res
 
     def _get_mail_template(self):
-        """Get correct email template for self invoices"""
-        if all(
+        """Use the self-bill template instead of the generic invoice one.
+
+        Any other template is kept, such as one chosen in the batch sending
+        wizard by another module.
+        """
+        template = super()._get_mail_template()
+        if template == self.env.ref("account.email_template_edi_invoice") and all(
             move.is_purchase_document(include_receipts=False)
             and move.self_invoice_number
             for move in self
@@ -93,4 +98,4 @@ class AccountMove(models.Model):
             return self.env.ref(
                 "account_invoice_supplier_self_invoice.email_template_self_invoice"
             )
-        return super()._get_mail_template()
+        return template

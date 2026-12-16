@@ -2,11 +2,15 @@
 # Copyright 2022 - Moduon
 # License AGPL-3.0 or later (https://www.gnuorg/licenses/agpl.html).
 
+from unittest.mock import patch
+
 from lxml import etree
 
 from odoo.exceptions import UserError
 from odoo.tests import Form, common
 from odoo.tools.safe_eval import safe_eval
+
+from odoo.addons.account.models.account_move import AccountMove
 
 
 class TestSelfInvoice(common.TransactionCase):
@@ -191,3 +195,71 @@ class TestSelfInvoice(common.TransactionCase):
         with Form(move) as form:
             hidden = safe_eval(button[0].get("invisible"), form._get_eval_context())
         self.assertFalse(hidden)
+
+    def _self_bill(self, move):
+        """Make the move a self-bill to a supplier with email."""
+        with Form(self.partner) as f:
+            f.email = "partner@example.com"
+            f.self_invoice = True
+        move.partner_id = self.partner
+        move._onchange_partner_id()
+        move.invoice_line_ids.price_unit = 20
+        return move
+
+    def _batch_wizard(self, moves):
+        return (
+            self.env["account.move.send.batch.wizard"]
+            .with_context(active_model="account.move", active_ids=moves.ids)
+            .create({})
+        )
+
+    def test_send_self_bills_in_batch(self):
+        """Posted self-bills and self-refunds are sent together."""
+        moves = self._self_bill(self.invoice) | self._self_bill(self.refund)
+        moves.action_post()
+        wizard = self._batch_wizard(moves)
+        self.assertNotIn(
+            "danger", [alert["level"] for alert in (wizard.alerts or {}).values()]
+        )
+        wizard.action_send_and_print()
+        self.assertTrue(all(moves.mapped("is_being_sent")))
+        with self.enter_registry_test_mode():
+            self.env.ref("account.ir_cron_account_move_send").method_direct_trigger()
+        for move in moves:
+            self.assertFalse(move.is_being_sent)
+            self.assertTrue(move.is_move_sent)
+            self.assertTrue(move.invoice_pdf_report_id)
+            self.assertIn(
+                "Self-Bill Invoice", move.message_ids.filtered("subject")[:1].subject
+            )
+
+    def test_send_unposted_self_bills_in_batch(self):
+        """The cron only sends posted moves: unposted self-bills are blocked."""
+        moves = self._self_bill(self.invoice) | self._self_bill(self.refund)
+        self.invoice.action_post()
+        wizard = self._batch_wizard(moves)
+        alert = wizard.alerts["account_invoice_supplier_self_invoice_unposted"]
+        self.assertEqual(alert["level"], "danger")
+        with self.assertRaises(UserError):
+            wizard.action_send_and_print()
+        self.assertFalse(any(moves.mapped("is_being_sent")))
+
+    def test_send_regular_vendor_bill_in_batch(self):
+        """A selection with a regular vendor bill is still blocked."""
+        moves = self._self_bill(self.invoice) | self.refund
+        moves.action_post()
+        with self.assertRaises(UserError):
+            moves.action_send_and_print()
+
+    def test_self_bill_mail_template(self):
+        """The self-bill template only replaces the generic invoice one."""
+        move = self._self_bill(self.invoice)
+        move.action_post()
+        template = self.env.ref(
+            "account_invoice_supplier_self_invoice.email_template_self_invoice"
+        )
+        self.assertEqual(move._get_mail_template(), template)
+        # Another module chose another template, as account_invoice_send_template
+        chosen = template.copy()
+        with patch.object(AccountMove, "_get_mail_template", return_value=chosen):
+            self.assertEqual(move._get_mail_template(), chosen)

@@ -9,5 +9,7 @@
 7.  The self invoice is accessible through the normal print button
 8.  You can create an invoice for the provider without the self invoice
     if you uncheck 'Set self invoice'
-9.  You can send the self invoice by using the Send & Print button or on
-    the tree view Action \> Send & Print.
+9.  You can send the self invoice by using the Send button of its form,
+    or send several posted self invoices at once by selecting them in
+    the list of vendor bills or refunds and clicking Send. Self invoices
+    in draft can only be sent one by one.
