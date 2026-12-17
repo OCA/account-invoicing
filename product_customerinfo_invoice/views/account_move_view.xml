@@ -17,7 +17,7 @@
                 <field name="partner_show_customer_code" invisible="1" />
             </xpath>
             <xpath
-                expr="//field[@name='invoice_line_ids']/list/field[@name='product_id']"
+                expr="//field[@name='invoice_line_ids']/list/column[@name='product_and_description']"
                 position="after"
             >
                 <field
