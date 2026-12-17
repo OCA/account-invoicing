@@ -12,8 +12,8 @@ class AccountMove(models.Model):
     @api.depends(
         "move_type",
         "state",
-        "partner_id.invoice_warn",
-        "partner_id.parent_id.invoice_warn",
+        "partner_id.invoice_warn_msg",
+        "partner_id.parent_id.invoice_warn_msg",
     )
     def _compute_invoice_warn_msg(self):
         for rec in self:
@@ -22,15 +22,15 @@ class AccountMove(models.Model):
                 and rec.move_type in ("out_invoice", "out_refund")
                 and rec.state == "draft"
             ):
-                if (
-                    rec.partner_id.parent_id
-                    and rec.partner_id.parent_id.invoice_warn == "warning"
-                ):
-                    rec.invoice_warn_msg = rec.partner_id.parent_id.invoice_warn_msg
-                    if rec.partner_id.invoice_warn == "warning":
-                        rec.invoice_warn_msg += f"\n{rec.partner_id.invoice_warn_msg}"
-                    continue
-                elif rec.partner_id.invoice_warn == "warning":
-                    rec.invoice_warn_msg = rec.partner_id.invoice_warn_msg
+                warnings = [
+                    msg
+                    for msg in (
+                        rec.partner_id.parent_id.invoice_warn_msg,
+                        rec.partner_id.invoice_warn_msg,
+                    )
+                    if msg
+                ]
+                if warnings:
+                    rec.invoice_warn_msg = "\n".join(warnings)
                     continue
             rec.invoice_warn_msg = False

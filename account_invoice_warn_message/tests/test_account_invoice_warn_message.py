@@ -7,15 +7,19 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestAccountInvoiceWarnMessage(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.product = cls.env["product.product"].create(
+            {"name": "Test Product", "type": "service"}
+        )
         cls.warn_msg_parent = "This customer has a warn from parent"
         cls.parent = cls.env["res.partner"].create(
             {
                 "name": "Customer with a warn",
                 "email": "customer@warn.com",
-                "invoice_warn": "warning",
                 "invoice_warn_msg": cls.warn_msg_parent,
             }
         )
@@ -24,7 +28,6 @@ class TestAccountInvoiceWarnMessage(BaseCommon):
             {
                 "name": "Customer with a warn",
                 "email": "customer@warn.com",
-                "invoice_warn": "warning",
                 "invoice_warn_msg": cls.warn_msg,
             }
         )
@@ -37,7 +40,7 @@ class TestAccountInvoiceWarnMessage(BaseCommon):
                 "invoice_line_ids": [
                     Command.create(
                         {
-                            "product_id": self.env.ref("product.product_product_4").id,
+                            "product_id": self.product.id,
                             "quantity": 1,
                             "price_unit": 42,
                         },
@@ -56,7 +59,7 @@ class TestAccountInvoiceWarnMessage(BaseCommon):
                 "invoice_line_ids": [
                     Command.create(
                         {
-                            "product_id": self.env.ref("product.product_product_4").id,
+                            "product_id": self.product.id,
                             "quantity": 1,
                             "price_unit": 42,
                         },
@@ -69,7 +72,7 @@ class TestAccountInvoiceWarnMessage(BaseCommon):
         )
 
     def test_compute_invoice_warn_msg_parent_but_not_partner(self):
-        self.partner.update({"invoice_warn": "no-message", "parent_id": self.parent.id})
+        self.partner.update({"invoice_warn_msg": False, "parent_id": self.parent.id})
         invoice = self.env["account.move"].create(
             {
                 "move_type": "out_invoice",
@@ -77,7 +80,7 @@ class TestAccountInvoiceWarnMessage(BaseCommon):
                 "invoice_line_ids": [
                     Command.create(
                         {
-                            "product_id": self.env.ref("product.product_product_4").id,
+                            "product_id": self.product.id,
                             "quantity": 1,
                             "price_unit": 42,
                         },
@@ -95,7 +98,7 @@ class TestAccountInvoiceWarnMessage(BaseCommon):
                 "invoice_line_ids": [
                     Command.create(
                         {
-                            "product_id": self.env.ref("product.product_product_4").id,
+                            "product_id": self.product.id,
                             "quantity": 1,
                             "price_unit": 42,
                         },
@@ -113,7 +116,7 @@ class TestAccountInvoiceWarnMessage(BaseCommon):
                 "invoice_line_ids": [
                     Command.create(
                         {
-                            "product_id": self.env.ref("product.product_product_4").id,
+                            "product_id": self.product.id,
                             "quantity": 1,
                             "price_unit": 42,
                         },
@@ -131,7 +134,7 @@ class TestAccountInvoiceWarnMessage(BaseCommon):
                 "invoice_line_ids": [
                     Command.create(
                         {
-                            "product_id": self.env.ref("product.product_product_4").id,
+                            "product_id": self.product.id,
                             "quantity": 1,
                             "price_unit": 42,
                         },
@@ -146,14 +149,12 @@ class TestAccountInvoiceWarnMessage(BaseCommon):
             {
                 "name": "Customer without warning",
                 "email": "customer@nowarn.com",
-                "invoice_warn": "no-message",
             }
         )
         parent_no_warn = self.env["res.partner"].create(
             {
                 "name": "Parent without warning",
                 "email": "parent@nowarn.com",
-                "invoice_warn": "no-message",
             }
         )
         partner_no_warn.parent_id = parent_no_warn.id
@@ -165,7 +166,7 @@ class TestAccountInvoiceWarnMessage(BaseCommon):
                 "invoice_line_ids": [
                     Command.create(
                         {
-                            "product_id": self.env.ref("product.product_product_4").id,
+                            "product_id": self.product.id,
                             "quantity": 1,
                             "price_unit": 42,
                         },

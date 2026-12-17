@@ -15,7 +15,7 @@
                     style="margin-bottom:0px;"
                 >
                     <p>
-                        <i class="fa fa-info-circle" />
+                        <i class="oi oi-filled" data-icon="info" />
                         &amp;nbsp;
                         <field name="invoice_warn_msg" class="oe_inline" />
                     </p>

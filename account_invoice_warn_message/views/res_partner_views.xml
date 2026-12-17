@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2020 ForgeFlow S.L.
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form (in account_invoice_warn_message)</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <group name="warnings" position="inside">
+                <group
+                    name="invoice_warn"
+                    groups="account.group_account_invoice,account.group_account_readonly"
+                    col="2"
+                >
+                    <separator string="Warning on Invoices" colspan="2" />
+                    <field
+                        name="invoice_warn_msg"
+                        placeholder="e.g. Always mention the purchase order number."
+                        nolabel="1"
+                        colspan="2"
+                    />
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>
