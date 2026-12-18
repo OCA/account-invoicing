@@ -118,7 +118,7 @@ class TestStockPickingInvoicing(TestStockPickingInvoicingCommon):
         backorder.action_assign()
         self.assertEqual(backorder.invoice_state, "2binvoiced")
         self.assertEqual(picking.state, "done")
-        
+
         invoice = self.invoice_pickings(picking)
         self.assertTrue(invoice.invoice_line_ids, "Error to create invoice line.")
         for inv_line in invoice.invoice_line_ids:
@@ -212,9 +212,10 @@ class TestStockPickingInvoicing(TestStockPickingInvoicingCommon):
         self.env["product.pricelist"].search([]).unlink()
 
         picking_1 = self.picking_out_2
-        picking_2 = picking_1.copy({"partner_id": self.partner_b.id})
+        picking_2 = picking_1.copy({"partner_id": self.partner_stock_2.id})
         self._set_done_picking(picking_1)
         self._set_done_picking(picking_2)
+
         invoices = self.invoice_pickings(picking_1 | picking_2)
         self.assertEqual(len(invoices), 2)
         for invoice in invoices:
@@ -316,7 +317,7 @@ class TestStockPickingInvoicing(TestStockPickingInvoicingCommon):
             self.assertEqual(
                 seller.price,
                 line.price_unit,
-                "Product Price in invoice line should " "be the same of Seller Price.",
+                "Product Price in invoice line should be the same of Seller Price.",
             )
         # Confirm Invoice
         invoice.action_post()
@@ -357,19 +358,25 @@ class TestStockPickingInvoicing(TestStockPickingInvoicingCommon):
         the PriceList must be kept on the Invoice Line, it must not fall back
         to another price (see `_simulate_invoice_line_onchange`).
         """
-        price_list = self.env["product.pricelist"].create({"name": "Test pricelist"})
-        price_list.item_ids.create(
+        pricelist = self.env["product.pricelist"].create(
             {
-                "compute_price": "fixed",
-                "fixed_price": 1234.0,
-                "applied_on": "0_product_variant",
-                "product_id": self.product_storable_1.id,
-                "pricelist_id": price_list.id,
+                "name": "PriceList - stock_picking_invoicing",
+                "item_ids": [
+                    Command.create(
+                        {
+                            "compute_price": "fixed",
+                            "fixed_price": 1234.0,
+                            "applied_on": "0_product_variant",
+                            "product_id": self.product_storable_1.id,
+                        }
+                    ),
+                ],
             }
         )
 
         picking = self.picking_out_1
-        picking.partner_id.property_product_pricelist = price_list
+        picking.partner_id.property_product_pricelist = pricelist
+
         self._set_done_picking(picking)
         invoice = self.invoice_pickings(picking)
         self.assertEqual(picking.invoice_state, "invoiced")
@@ -383,14 +390,19 @@ class TestStockPickingInvoicing(TestStockPickingInvoicingCommon):
 
         # Same case with a PriceList rule of 0: the 0 Price Unit must be kept
         # on the Invoice Line
-        price_list_zero = self.env["product.pricelist"].create({"name": "PriceList 0"})
-        price_list_zero.item_ids.create(
+        price_list_zero = self.env["product.pricelist"].create(
             {
-                "compute_price": "fixed",
-                "fixed_price": 0.0,
-                "applied_on": "0_product_variant",
-                "product_id": self.product_storable_1.id,
-                "pricelist_id": price_list_zero.id,
+                "name": "PriceList 0",
+                "item_ids": [
+                    Command.create(
+                        {
+                            "compute_price": "fixed",
+                            "fixed_price": 0.0,
+                            "applied_on": "0_product_variant",
+                            "product_id": self.product_storable_1.id,
+                        }
+                    ),
+                ],
             }
         )
         picking_zero = create_with_form_stock_picking(
@@ -447,7 +459,7 @@ class TestStockPickingInvoicing(TestStockPickingInvoicingCommon):
 
     def test_14_picking_invoicing_other_company(self):
         """Pickings of another Company can not be invoiced."""
-        other_company = self.branch_a["company"]
+        other_company = self.branch
         picking_type = self.env["stock.picking.type"].search(
             [("company_id", "=", other_company.id), ("code", "=", "outgoing")],
             limit=1,
@@ -576,7 +588,7 @@ class TestStockPickingInvoicing(TestStockPickingInvoicingCommon):
             # quantity 0 conflicts with its own demand and `button_validate`
             # returns the backorder wizard, so the Picking is not validated
             for index in range(len(picking.move_ids)):
-                with picking_form.move_ids_without_package.edit(index) as line:
+                with picking_form.move_ids.edit(index) as line:
                     line.quantity = line.product_uom_qty
             picking_form.save()
         picking.button_validate()

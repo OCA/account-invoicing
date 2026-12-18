@@ -2,9 +2,10 @@
 # @author Magno Costa <magno.costa@akretion.com.br>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from odoo import Command
 from odoo.tests import tagged
 
-from odoo.addons.stock_account.tests.test_account_move import TestAccountMoveStockCommon
+from odoo.addons.stock_account.tests.common import TestStockValuationCommon
 
 from .tools import (
     create_with_form_inv_onshipping,
@@ -15,7 +16,7 @@ from .tools import (
 
 
 @tagged("post_install", "-at_install")
-class TestStockPickingInvoicingCommon(TestAccountMoveStockCommon):
+class TestStockPickingInvoicingCommon(TestStockValuationCommon):
     # Force the generic chart template: the companies created by the test
     # framework (company_1_data, Branch A, ...) would otherwise guess their
     # chart template from their own country.
@@ -25,6 +26,8 @@ class TestStockPickingInvoicingCommon(TestAccountMoveStockCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
+        cls.env.user.group_ids += cls.env.ref("product.group_product_pricelist")
+        cls.env.user.group_ids += cls.env.ref("account.group_account_readonly")
 
         # Products Common Data
         cls.tax_model = cls.env["account.tax"]
@@ -71,6 +74,20 @@ class TestStockPickingInvoicingCommon(TestAccountMoveStockCommon):
                 "auto_apply": 1,
             }
         )
+        # Payment Term
+        cls.pay_term_30_60 = cls.env["account.payment.term"].create(
+            {
+                "name": "30% upfront + 70% in 30 days (test)",
+                "line_ids": [
+                    Command.create(
+                        {"value": "percent", "value_amount": 30.0, "nb_days": 0}
+                    ),
+                    Command.create(
+                        {"value": "percent", "value_amount": 70.0, "nb_days": 30}
+                    ),
+                ],
+            }
+        )
 
         # Partners
         cls.partner_stock_1 = cls.env["res.partner"].create(
@@ -82,8 +99,22 @@ class TestStockPickingInvoicingCommon(TestAccountMoveStockCommon):
                 "zip": "1234",
                 "vat": "BE0477472701",
                 "property_account_position_id": fiscal_position.id,
-                "property_payment_term_id": cls.pay_terms_a.id,
-                "property_supplier_payment_term_id": cls.pay_terms_a.id,
+                "property_payment_term_id": cls.pay_term_30_60.id,
+                "property_supplier_payment_term_id": cls.pay_term_30_60.id,
+            }
+        )
+
+        cls.partner_stock_2 = cls.env["res.partner"].create(
+            {
+                "name": "Client 2 - stock_picking_invoicing",
+                "country_id": cls.env.ref("base.be").id,
+                "state_id": cls.env.ref("base.state_be_1").id,
+                "street": "Rua B",
+                "zip": "5778",
+                "vat": "BE0477472702",
+                "property_account_position_id": fiscal_position.id,
+                "property_payment_term_id": cls.pay_term_30_60.id,
+                "property_supplier_payment_term_id": cls.pay_term_30_60.id,
             }
         )
 

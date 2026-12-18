@@ -29,7 +29,7 @@ def create_with_form_stock_picking(env, values, line_values=False):
         picking.partner_id = values.get("partner_id")
         picking.picking_type_id = values.get("picking_type_id")
         for value in line_values:
-            with picking.move_ids_without_package.new() as line:
+            with picking.move_ids.new() as line:
                 line.product_id = value.get("product_id")
                 line.product_uom_qty = value.get("product_uom_qty")
 
