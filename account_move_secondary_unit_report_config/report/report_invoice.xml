@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="invoice_secondary_uom_qty">
+        <t t-set="secondary_mode" t-value="line.get_secondary_uom_display_mode()" />
+        <t t-if="secondary_mode == 'secondary'">
+            <span t-field="line.secondary_uom_qty" class="text-nowrap" />
+            <span t-field="line.secondary_uom_id.name" groups="uom.group_uom" />
+        </t>
+        <t t-if="secondary_mode == 'both'">
+            <br />
+            <span class="text-muted">
+                (<span t-field="line.secondary_uom_qty" />
+                <span t-field="line.secondary_uom_id.name" groups="uom.group_uom" />)
+            </span>
+        </t>
+    </template>
+    <!-- Invoices have no Second Qty column, so the price shows its unit only
+         when the line shows both units. -->
+    <template id="invoice_secondary_uom_price">
+        <t t-set="secondary_mode" t-value="line.get_secondary_uom_display_mode()" />
+        <t t-if="secondary_mode == 'secondary'">
+            <span t-field="line.secondary_uom_price" class="text-nowrap" />
+        </t>
+        <t t-if="secondary_mode == 'both'">
+            <t groups="uom.group_uom">/ <span t-field="line.product_uom_id" /></t>
+            <br />
+            <span class="text-muted">
+                (<span t-field="line.secondary_uom_price" />
+                <t groups="uom.group_uom">/ <span
+                t-field="line.secondary_uom_id.name"
+            /></t>)
+            </span>
+        </t>
+    </template>
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document">
+        <xpath expr="//span[@t-field='line.quantity']" position="attributes">
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.product_uom_id']" position="attributes">
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.product_uom_id']" position="after">
+            <t
+                t-call="account_move_secondary_unit_report_config.invoice_secondary_uom_qty"
+            />
+        </xpath>
+        <xpath expr="//span[@t-field='line.price_unit']" position="attributes">
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.price_unit']" position="after">
+            <t
+                t-call="account_move_secondary_unit_report_config.invoice_secondary_uom_price"
+            />
+        </xpath>
+    </template>
+</odoo>
