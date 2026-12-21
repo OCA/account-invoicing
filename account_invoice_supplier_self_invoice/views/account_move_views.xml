@@ -58,6 +58,18 @@
         </field>
     </record>
 
+    <record id="view_in_invoice_tree" model="ir.ui.view">
+        <field name="name">account.move.list</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_in_invoice_tree" />
+        <field name="arch" type="xml">
+            <!-- Send self-bills in batch, as Odoo does with customer invoices -->
+            <button name="action_force_register_payment" position="before">
+                <button name="action_send_and_print" type="object" string="Send" />
+            </button>
+        </field>
+    </record>
+
     <record id="view_account_invoice_filter" model="ir.ui.view">
         <field name="name">account.invoice.select</field>
         <field name="model">account.move</field>
