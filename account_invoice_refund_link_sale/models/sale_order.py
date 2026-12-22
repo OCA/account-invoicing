@@ -16,11 +16,10 @@ class SaleOrder(models.Model):
         """Try to link the refund to the original invoice
         if there is exactly one candidate."""
         for refund in new_moves.filtered(lambda move: move.move_type == "out_refund"):
-            candidate_invoices = (
-                refund.invoice_line_ids.sale_line_ids.invoice_lines.move_id.filtered(
-                    lambda move: move.state != "cancel"
-                    and move.move_type == "out_invoice"
-                )
+            candidate_invoices = refund.invoice_line_ids.filtered(
+                lambda line: line.display_type == "product"
+            ).sale_line_ids.invoice_lines.move_id.filtered(
+                lambda move: move.state != "cancel" and move.move_type == "out_invoice"
             )
             if len(candidate_invoices) == 1:
                 refund.reversed_entry_id = candidate_invoices
