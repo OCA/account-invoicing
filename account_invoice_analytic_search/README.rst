@@ -33,9 +33,9 @@ Invoice Analytic Search
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
 Organizations often require to quickly find the invoices associated to a
-project or to an analytic account, searching by it's code or name. This
-module introduces the possibility search customer or supplier invoices
-by analytic account.
+project or to an analytic account, searching by its code or name. This
+module introduces the possibility to search customer or supplier
+invoices by analytic account.
 
 **Table of contents**
 
