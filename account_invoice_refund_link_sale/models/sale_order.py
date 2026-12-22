@@ -1,7 +1,7 @@
 # Copyright 2026 Tecnativa - Carlos Lopez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import models
+from odoo import _, models
 
 
 class SaleOrder(models.Model):
@@ -25,9 +25,9 @@ class SaleOrder(models.Model):
             if len(candidate_invoices) == 1:
                 refund.reversed_entry_id = candidate_invoices
                 candidate_invoices.message_post(
-                    body=self.env._(
+                    body=_(
                         "This entry has been %s",
-                        refund._get_html_link(title=self.env._("reversed")),
+                        refund._get_html_link(title=_("reversed")),
                     ),
                 )
                 refund.message_post(
