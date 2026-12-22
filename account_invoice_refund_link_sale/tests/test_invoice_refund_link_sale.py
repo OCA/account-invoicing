@@ -42,6 +42,34 @@ class TestInvoiceRefundLinkSale(SaleCommon):
         self.assertEqual(len(new_invoice.refund_invoice_ids), 1)
         self.assertIn(new_refund, new_invoice.refund_invoice_ids)
 
+    def test_refund_link_from_sale_order_with_note(self):
+        other_sale_line, _note = self.env["sale.order.line"].create(
+            [
+                {
+                    "order_id": self.empty_order.id,
+                    "product_id": self.product.id,
+                    "product_uom_qty": 1.0,
+                    "price_unit": 50.0,
+                },
+                {
+                    "order_id": self.empty_order.id,
+                    "display_type": "line_note",
+                    "name": "Note",
+                },
+            ]
+        )
+        self.empty_order.action_confirm()
+        self.new_sale_line.qty_delivered = 2.0
+        new_invoice = self.empty_order._create_invoices()
+        new_invoice.action_post()
+        other_sale_line.qty_delivered = 1.0
+        self.empty_order._create_invoices().action_post()
+        self.new_sale_line.qty_delivered = 0.0
+        new_refund = self.empty_order._create_invoices(final=True)
+        self.assertEqual(new_refund.move_type, "out_refund")
+        new_refund.action_post()
+        self.assertEqual(new_refund.reversed_entry_id, new_invoice)
+
     def test_refund_no_link_from_sale_order(self):
         """Test that if there are multiple candidate invoices,
         the refund is not linked to any of them."""

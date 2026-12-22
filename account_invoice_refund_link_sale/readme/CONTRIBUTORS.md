@@ -2,3 +2,4 @@
 
   - Pedro M. Baeza
   - Carlos Lopez
+  - Juan Carlos Oñate
