@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-account-invoicing"
-version = "20.0.20261208.0"
+version = "20.0.20261222.0"
 dependencies = [
     "odoo-addon-account_billing==20.0.*",
     "odoo-addon-account_invoice_crm_tag==20.0.*",
@@ -11,6 +11,7 @@ dependencies = [
     "odoo-addon-account_invoice_triple_discount==20.0.*",
     "odoo-addon-account_move_auto_post_ref==20.0.*",
     "odoo-addon-portal_account_personal_data_only==20.0.*",
+    "odoo-addon-sale_credit_note_reversal==20.0.*",
 ]
 classifiers=[
     "Programming Language :: Python",
