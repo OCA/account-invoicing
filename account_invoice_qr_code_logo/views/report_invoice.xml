@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 NICO SOLUTIONS - ENGINEERING & IT (https://www.nico-solutions.de)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template
+        id="report_invoice_document_inherit_qr_code_logo"
+        inherit_id="account.report_invoice_document"
+    >
+        <xpath
+            expr="//div[@id='qrcode']//img[@id='qrcode_odoo_logo'] | //div[@id='payment_link_qrcode']//img[@id='qrcode_odoo_logo']"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >o.company_id.invoice_qr_code_logo_mode != 'none'</attribute>
+            <attribute name="t-att-src">
+                image_data_uri(o.company_id.logo)
+                if o.company_id.invoice_qr_code_logo_mode == 'company' and o.company_id.logo
+                else image_data_uri(o.company_id.invoice_qr_code_custom_logo)
+                if o.company_id.invoice_qr_code_logo_mode == 'custom' and o.company_id.invoice_qr_code_custom_logo
+                else '/account/static/src/img/Odoo_logo_O.svg'
+            </attribute>
+        </xpath>
+    </template>
+</odoo>
