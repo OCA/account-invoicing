@@ -1,291 +1,57 @@
 # Copyright (C) 2019-Today: Odoo Community Association (OCA)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import exceptions
+from datetime import timedelta
 
-from .common import TestPickingInvoicingCommon
+from odoo import Command, exceptions, fields
+from odoo.exceptions import UserError
+from odoo.tests import Form, new_test_user
+from odoo.tools import mute_logger
+
+from .common import TestStockPickingInvoicingCommon
+from .tools import (
+    create_with_form_inv_onshipping,
+    create_with_form_pck_backorder,
+    create_with_form_return_picking,
+    create_with_form_stock_picking,
+)
 
 
-class TestPickingInvoicing(TestPickingInvoicingCommon):
+class TestStockPickingInvoicing(TestStockPickingInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.picking_model = cls.env["stock.picking"]
-        cls.move_model = cls.env["stock.move"]
-        cls.invoice_model = cls.env["account.move"]
-        cls.partner = cls.env["res.partner"].create(
-            {
-                "name": "Deco Addict",
-                "is_company": True,
-                "street": "77 Santa Barbara Rd",
-                "city": "Pleasant Hill",
-                "state_id": cls.env.ref("base.state_us_5").id,
-                "zip": "94523",
-                "country_id": cls.env.ref("base.us").id,
-                "email": "deco_addict@yourcompany.example.com",
-                "phone": "(603)-996-3829",
-                "website": "http://www.deco-addict.com",
-                "vat": "US12345673",
-            }
-        )
-        cls.partner.write(
-            {
-                "property_payment_term_id": cls.env.ref(
-                    "account.account_payment_term_immediate"
-                ).id
-            }
-        )
-        cls.partner2 = cls.env["res.partner"].create(
-            {
-                "name": "Floyd Steward",
-                "parent_id": cls.partner.id,
-                "function": "Analyst",
-                "email": "floyd.steward34@example.com",
-                "phone": "(145)-138-3401",
-            }
-        )
-        cls.partner3 = cls.env["res.partner"].create(
-            {
-                "name": "Lumber Inc",
-                "is_company": True,
-                "street": "1337 N San Joaquin St",
-                "city": "Stockton",
-                "state_id": cls.env.ref("base.state_us_5").id,
-                "zip": "95202",
-                "email": "lumber-inv92@example.com",
-                "phone": "(828)-316-0593",
-                "country_id": cls.env.ref("base.us").id,
-                "website": "http://www.lumber-inc.com",
-                "vat": "US12345678",
-            }
-        )
-        cls.partner4 = cls.env["res.partner"].create(
-            {
-                "name": "Ready Mat",
-                "is_company": True,
-                "street": "7500 W Linne Road",
-                "city": "Tracy",
-                "state_id": cls.env.ref("base.state_us_5").id,
-                "zip": "95304",
-                "email": "ready.mat28@example.com",
-                "phone": "(803)-873-6126",
-                "country_id": cls.env.ref("base.us").id,
-                "website": "http://www.ready-mat.com/",
-                "vat": "US12345675",
-            }
-        )
-        cls.supplier = cls.env["res.partner"].create(
-            {
-                "name": "Azure Interior",
-                "is_company": True,
-                "street": "4557 De Silva St",
-                "city": "Fremont",
-                "state_id": cls.env.ref("base.state_us_5").id,
-                "zip": "94538",
-                "phone": "(870)-931-0505",
-                "country_id": cls.env.ref("base.us").id,
-                "email": "azure.Interior24@example.com",
-                "website": "http://www.azure-interior.com",
-                "vat": "US12345677",
-            }
-        )
-        cls.pick_type_in = cls.env.ref("stock.picking_type_in")
-        cls.pick_type_out = cls.env.ref("stock.picking_type_out")
-        cls.stock_location = cls.env.ref("stock.stock_location_stock")
-        cls.customers_location = cls.env.ref("stock.stock_location_customers")
-        cls.suppliers_location = cls.env.ref("stock.stock_location_suppliers")
-        cls.journal = cls.env["account.journal"].create(
-            {
-                "name": "A super journal name",
-                "code": "ABC",
-                "type": "sale",
-                "refund_sequence": True,
-            }
-        )
 
-        cls.product_model = cls.env["product.product"]
-        cls.fiscal_position_model = cls.env["account.fiscal.position"]
-        cls.fiscal_position_account_model = cls.env["account.fiscal.position.account"]
-        cls.tax_model = cls.env["account.tax"]
-        cls.account_receivable = cls.env["account.account"].search(
-            [
-                (
-                    "account_type",
-                    "=",
-                    "asset_receivable",
-                )
-            ],
-            limit=1,
+    def test_01_picking_out_invoicing(self):
+        """
+        Invoice the Picking Out of a Partner without PriceList (the Price
+        Unit to Invoice comes from the Product) and check the Invoice State
+        transitions done with the buttons before the Invoice creation
+        """
+        self.partner_stock_1.write(
+            {"type": "invoice", "property_product_pricelist": False}
         )
-        cls.account_revenue = cls.env["account.account"].search(
-            [("account_type", "=", "expense_direct_cost")], limit=1
-        )
-
-        cls.tax_sale_1 = cls.tax_model.create(
-            {"name": "Sale tax 20", "type_tax_use": "sale", "amount": "20.00"}
-        )
-        cls.tax_sale_2 = cls.tax_model.create(
-            {"name": "Sale tax 10", "type_tax_use": "sale", "amount": "10.00"}
-        )
-        cls.tax_purchase_1 = cls.tax_model.create(
-            {"name": "Purchase tax 10", "type_tax_use": "purchase", "amount": "10.00"}
-        )
-        cls.tax_purchase_2 = cls.tax_model.create(
-            {"name": "Purchase tax 20", "type_tax_use": "purchase", "amount": "20.00"}
-        )
-
-        cls.product_test_1 = cls.product_model.create(
-            {
-                "name": "Test 1",
-                "lst_price": "15000",
-                "taxes_id": [(6, 0, [cls.tax_sale_1.id, cls.tax_sale_2.id])],
-                "supplier_taxes_id": [
-                    (6, 0, [cls.tax_purchase_1.id, cls.tax_purchase_2.id])
-                ],
-                "property_account_income_id": cls.account_revenue.id,
-                "standard_price": "500",
-            }
-        )
-        cls.product_test_2 = cls.product_model.create(
-            {
-                "name": "Test 2",
-                "lst_price": "15000",
-                "taxes_id": [(6, 0, [cls.tax_sale_1.id, cls.tax_sale_2.id])],
-                "supplier_taxes_id": [
-                    (6, 0, [cls.tax_purchase_1.id, cls.tax_purchase_2.id])
-                ],
-                "property_account_income_id": cls.account_revenue.id,
-                "standard_price": "500",
-            }
-        )
-        cls.picking_in = cls.picking_model.create(
-            {
-                "partner_id": cls.partner.id,
-                "picking_type_id": cls.pick_type_in.id,
-                "invoice_state": "2binvoiced",
-                "location_id": cls.suppliers_location.id,
-                "location_dest_id": cls.stock_location.id,
-            }
-        )
-
-        # Test PriceList and Sellers Price
-        cls.product_category_office = cls.env["product.category"].create(
-            {
-                "name": "Office Furniture",
-            }
-        )
-        cls.product_price_test = cls.product_model.create(
-            {
-                "name": "Large Cabinet",
-                "categ_id": cls.env["product.category"]
-                .create(
-                    {
-                        "name": "Office Furniture",
-                    }
-                )
-                .id,
-                "standard_price": 800.0,
-                "list_price": 320.0,
-                "type": "consu",
-                "weight": 0.330,
-                "uom_id": cls.env.ref("uom.product_uom_unit").id,
-                "default_code": "E-COM07",
-            }
-        )
-        cls.price_list = cls.env["product.pricelist"].create({"name": "Test pricelist"})
-        cls.price_list.item_ids.create(
-            {
-                "compute_price": "fixed",
-                "fixed_price": 1234.0,
-                "applied_on": "0_product_variant",
-                "product_id": cls.product_price_test.id,
-            }
-        )
-        # Data has duplicate line with 2 Prices for same Partner,
-        # just remove one for the test.
-        # seller_to_delete = cls.product_price_test.seller_ids.filtered(
-        #     lambda line: line.price == 785.0
-        #     and line.partner_id == cls.env.ref("base.res_partner_4")
-        # )
-        # seller_to_delete.unlink()
-
-    def test_0_picking_out_invoicing(self):
-        # setting Agrolait type to default, because it's 'contact' in demo data
-        nb_invoice_before = self.invoice_model.search_count([])
-        # Test case to Get Price Unit to Invoice when Partner don't has Pricelist
-        self.partner.write({"type": "invoice", "property_product_pricelist": False})
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.partner2.id,
-                "picking_type_id": self.pick_type_out.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-            }
-        )
-        move_vals = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 2,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        new_move = self.move_model.create(move_vals)
+        picking = self.picking_out_1
         picking.set_to_be_invoiced()
-        self.picking_move_state(picking)
-        self.assertEqual(picking.state, "done")
-        invoice = self.create_invoice_wizard(picking)
-        self.assertEqual(picking.invoice_state, "invoiced")
-        self.assertEqual(invoice.partner_id, self.partner)
-        self.assertIn(invoice, picking.invoice_ids)
-        self.assertIn(picking, invoice.picking_ids)
-        nb_invoice_after = self.invoice_model.search_count([])
-        self.assertEqual(nb_invoice_before, nb_invoice_after - len(invoice))
-        assert invoice.invoice_user_id, "Error to map User in Invoice."
-        assert invoice.invoice_payment_term_id, "Error to map Payment Term in Invoice."
-        assert invoice.fiscal_position_id, "Error to map Fiscal Position in Invoice."
-        assert invoice.company_id, "Error to map Company in Invoice."
-        assert invoice.invoice_line_ids, "Error to create invoice line."
-        for inv_line in invoice.invoice_line_ids:
-            assert inv_line.account_id, "Error to map Account in Invoice Line."
-            assert inv_line.tax_ids, "Error to map Sale Tax in Invoice Line."
-            assert inv_line.product_uom_id, "Error to map Product UOM in Invoice Line."
-            assert inv_line.price_unit, "Error in Price Unit"
-            assert inv_line.move_line_ids, (
-                "Error, there no relation between Invoice Line and Stock Move Line."
-            )
-            for mv_line in inv_line.move_line_ids:
-                self.assertEqual(
-                    mv_line.id,
-                    new_move.id,
-                    "Error to link stock.move with invoice.line.",
-                )
 
-    def test_1_picking_out_invoicing(self):
-        nb_invoice_before = self.invoice_model.search_count([])
-        self.partner.write({"type": "invoice"})
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.partner2.id,
-                "picking_type_id": self.pick_type_out.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-            }
-        )
-        move_vals = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 2,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        self.move_model.create(move_vals)
+        # Test Set Not Invoice
+        picking.set_as_not_billable()
+        self.assertEqual(picking.invoice_state, "none")
+        # Test Set Invoiced
+        picking.set_as_invoiced()
+        self.assertEqual(picking.invoice_state, "invoiced")
+        self._set_done_picking(picking)
+        self.invoice_pickings(picking)
+
+    def test_02_picking_out_invoicing(self):
+        # The Wizard must warn the user when there is nothing to invoice:
+        # a validated Picking not marked as 'to be invoiced' (the message of
+        # `action_generate` is checked with the Wizard built with the ORM)
+        nb_invoice_before = self.env["account.move"].search_count([])
+        picking = self.picking_out_2
         self.picking_move_state(picking)
-        self.assertEqual(picking.state, "done")
 
         # Test Wizard Error
-        # self.create_invoice_wizard(picking)
         wizard_obj = self.env["stock.invoice.onshipping"].with_context(
             active_ids=picking.ids,
             active_model=picking._name,
@@ -295,132 +61,47 @@ class TestPickingInvoicing(TestPickingInvoicingCommon):
         wizard_values = wizard_obj.default_get(fields_list)
         wizard = wizard_obj.create(wizard_values)
         wizard.onchange_group()
-        with self.assertRaises(exceptions.UserError) as e:
+        with self.assertRaises(UserError) as e:
             wizard.with_context(lang="en_US").action_generate()
         msg = "No invoice created!"
         self.assertIn(msg, e.exception.args[0])
-        nb_invoice_after = self.invoice_model.search_count([])
+        nb_invoice_after = self.env["account.move"].search_count([])
         self.assertEqual(nb_invoice_before, nb_invoice_after)
 
-    def test_2_picking_out_invoicing(self):
-        nb_invoice_before = self.invoice_model.search_count([])
-        self.partner.write({"type": "invoice"})
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.partner2.id,
-                "picking_type_id": self.pick_type_out.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-            }
-        )
-        move_vals = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 2,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        new_move = self.move_model.create(move_vals)
-        picking.set_to_be_invoiced()
+        # ... and also with an empty Picking selection, after the Picking has
+        # been validated with the quantity informed by the user (the Picking
+        # of the test is kept as 'none' invoice state as well)
+        picking_not_invoiced = self.picking_out_1
+        for line in picking_not_invoiced.move_ids:
+            # Force Split
+            line.quantity = 10
 
-        # Test Set Not Invoice
-        picking.set_as_not_billable()
-        self.assertEqual(picking.invoice_state, "none")
-        # Test Set Invoiced
-        picking.set_as_invoiced()
-        self.assertEqual(picking.invoice_state, "invoiced")
+        picking_not_invoiced.button_validate()
+        with self.assertRaises(exceptions.UserError):
+            create_with_form_inv_onshipping(self.env, self.env["stock.picking"])
 
-        picking.set_to_be_invoiced()
-        self.picking_move_state(picking)
-        self.assertEqual(picking.state, "done")
-        invoice = self.create_invoice_wizard(picking)
-        self.assertEqual(picking.invoice_state, "invoiced")
-        self.assertEqual(invoice.partner_id, self.partner)
-        self.assertIn(invoice, picking.invoice_ids)
-        self.assertIn(picking, invoice.picking_ids)
-        nb_invoice_after = self.invoice_model.search_count([])
-        self.assertEqual(nb_invoice_before, nb_invoice_after - len(invoice))
-        assert invoice.invoice_line_ids, "Error to create invoice line."
-        for inv_line in invoice.invoice_line_ids:
-            for mv_line in inv_line.move_line_ids:
-                self.assertEqual(
-                    mv_line.id,
-                    new_move.id,
-                    "Error to link stock.move with invoice.line.",
-                )
-            self.assertTrue(inv_line.tax_ids, "Error to map Sale Tax in invoice.line.")
-
-    def test_3_picking_out_invoicing(self):
+    def test_03_picking_out_invoicing(self):
         """
         Test invoicing picking in to check if get the taxes
         from supplier_taxes_id.
         """
-        nb_invoice_before = self.invoice_model.search_count([])
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.supplier.id,
-                "picking_type_id": self.pick_type_in.id,
-                "location_id": self.suppliers_location.id,
-                "location_dest_id": self.stock_location.id,
-            }
-        )
-        move_vals = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.stock_location.id,
-            "location_id": self.suppliers_location.id,
-            "product_uom_qty": 2,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        new_move = self.move_model.create(move_vals)
+        # Check the counting of pickings to be invoiced (used in kanban view)
+        self.assertEqual(0, self.picking_type_in.count_picking_2binvoiced)
+        picking = self.picking_in_1
         picking.set_to_be_invoiced()
+        # Non stored computed field: force the recompute to read the new value
+        self.picking_type_in.invalidate_recordset(["count_picking_2binvoiced"])
+        self.assertEqual(1, self.picking_type_in.count_picking_2binvoiced)
         self.picking_move_state(picking)
-        self.assertEqual(picking.state, "done")
-        invoice = self.create_invoice_wizard(picking)
-        self.assertEqual(picking.invoice_state, "invoiced")
-        self.assertEqual(invoice.partner_id, self.supplier)
-        self.assertIn(invoice, picking.invoice_ids)
-        self.assertIn(picking, invoice.picking_ids)
-        nb_invoice_after = self.invoice_model.search_count([])
-        self.assertEqual(nb_invoice_before, nb_invoice_after - len(invoice))
-        assert invoice.invoice_line_ids, "Error to create invoice line."
-        for inv_line in invoice.invoice_line_ids:
-            for mv_line in inv_line.move_line_ids:
-                self.assertEqual(
-                    mv_line.id,
-                    new_move.id,
-                    "Error to link stock.move with invoice.line.",
-                )
-            self.assertTrue(
-                inv_line.tax_ids,
-                "Error to map Purchase Tax in invoice.line.",
-            )
+        self.invoice_pickings(picking)
 
-    def test_4_picking_out_invoicing_backorder(self):
+    def test_04_picking_out_invoicing_backorder(self):
         """
         Test invoicing picking out to check if backorder is create
         with same invoice state.
         """
-        nb_invoice_before = self.invoice_model.search_count([])
-        self.partner.write({"type": "invoice"})
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.partner2.id,
-                "picking_type_id": self.pick_type_out.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-            }
-        )
-        move_vals = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 4,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        new_move = self.move_model.create(move_vals)
+        self.partner_stock_1.write({"type": "invoice"})
+        picking = self.picking_out_1
         picking.set_to_be_invoiced()
         # Test BackOrder need to open Wizard
         # self.picking_move_state(picking)
@@ -433,161 +114,67 @@ class TestPickingInvoicing(TestPickingInvoicingCommon):
             # Test Price Unit informed by User
             move.price_unit = 345.0
 
-        backorder = self.create_backorder_wizard(picking)
+        backorder = create_with_form_pck_backorder(self.env, picking)
         backorder.action_assign()
         self.assertEqual(backorder.invoice_state, "2binvoiced")
-
         self.assertEqual(picking.state, "done")
-        invoice = self.create_invoice_wizard(picking)
-        self.assertEqual(picking.invoice_state, "invoiced")
-        self.assertEqual(invoice.partner_id, self.partner)
-        self.assertIn(invoice, picking.invoice_ids)
-        self.assertIn(picking, invoice.picking_ids)
-        nb_invoice_after = self.invoice_model.search_count([])
-        self.assertEqual(nb_invoice_before, nb_invoice_after - len(invoice))
-        assert invoice.invoice_line_ids, "Error to create invoice line."
+
+        invoice = self.invoice_pickings(picking)
+        self.assertTrue(invoice.invoice_line_ids, "Error to create invoice line.")
         for inv_line in invoice.invoice_line_ids:
-            for mv_line in inv_line.move_line_ids:
-                self.assertEqual(
-                    mv_line.id,
-                    new_move.id,
-                    "Error to link stock.move with invoice.line.",
-                )
-            self.assertTrue(inv_line.tax_ids, "Error to map Sale Tax in invoice.line.")
             # Test Price Unit informed by user
             self.assertEqual(
                 inv_line.price_unit, 345.0, "Error in Price Unit informed by User."
             )
 
-    def test_picking_cancel(self):
+    def test_05_invoice_cancel(self):
         """
         Ensure that the invoice_state of the picking is correctly
         updated when an invoice is cancelled
         :return:
         """
-        nb_invoice_before = self.invoice_model.search_count([])
-        self.partner.write({"type": "invoice"})
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.partner2.id,
-                "picking_type_id": self.pick_type_out.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-            }
-        )
-        move_vals = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 2,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        self.move_model.create(move_vals)
-        picking.set_to_be_invoiced()
-        self.picking_move_state(picking)
-        self.assertEqual(picking.state, "done")
-        invoice = self.create_invoice_wizard(picking)
-        self.assertEqual(picking.invoice_state, "invoiced")
-        self.assertEqual(invoice.partner_id, self.partner)
+        nb_invoice_before = self.env["account.move"].search_count([])
+        picking = self.picking_out_1
+        self._set_done_picking(picking)
+        invoice = create_with_form_inv_onshipping(self.env, picking)
+        self.check_invoice_created(picking, invoice)
         invoice.button_cancel()
         self.assertEqual(picking.invoice_state, "2binvoiced")
         invoice.button_draft()
         self.assertEqual(picking.invoice_state, "invoiced")
-        self.assertIn(invoice, picking.invoice_ids)
-        self.assertIn(picking, invoice.picking_ids)
-        nb_invoice_after = self.invoice_model.search_count([])
+        self.check_invoice_created(picking, invoice)
+        nb_invoice_after = self.env["account.move"].search_count([])
         self.assertEqual(nb_invoice_before, nb_invoice_after - len(invoice))
 
-    def test_picking_invoice_refund(self):
+    def test_06_picking_invoice_refund(self):
         """
         Ensure that a refund keep the link to the picking
         :return:
         """
-        nb_invoice_before = self.invoice_model.search_count([])
-        self.partner.write({"type": "invoice"})
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.partner2.id,
-                "picking_type_id": self.pick_type_out.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-            }
-        )
-        move_vals = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 2,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        self.move_model.create(move_vals)
-        picking.set_to_be_invoiced()
-        self.picking_move_state(picking)
-        self.assertEqual(picking.state, "done")
-        invoice = self.create_invoice_wizard(picking)
-        self.assertEqual(picking.invoice_state, "invoiced")
-        self.assertEqual(invoice.partner_id, self.partner)
-        self.assertIn(invoice, picking.invoice_ids)
-        self.assertIn(picking, invoice.picking_ids)
+        nb_invoice_before = self.env["account.move"].search_count([])
+        picking = self.picking_out_1
+        self._set_done_picking(picking)
+        invoice = create_with_form_inv_onshipping(self.env, picking)
+        self.check_invoice_created(picking, invoice)
         invoice.action_post()
         refund = invoice._reverse_moves(cancel=True)
         self.assertEqual(picking.invoice_state, "invoiced")
         self.assertIn(picking, refund.picking_ids)
-        nb_invoice_after = self.invoice_model.search_count([])
+        nb_invoice_after = self.env["account.move"].search_count([])
         self.assertEqual(nb_invoice_before, nb_invoice_after - len(invoice | refund))
 
-    def test_picking_invoicing_by_product1(self):
+    def test_07_picking_invoicing_by_product1(self):
         """
         Test the invoice generation grouped by partner/product with 1
         picking and 2 moves.
         :return:
         """
-        nb_invoice_before = self.invoice_model.search_count([])
-        self.partner.write({"type": "invoice"})
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.partner.id,
-                "picking_type_id": self.pick_type_out.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-            }
-        )
-        move_vals = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 1,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        self.move_model.create(move_vals)
-        move_vals2 = {
-            "product_id": self.product_test_2.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 1,
-            "product_uom": self.product_test_2.uom_id.id,
-        }
-        self.move_model.create(move_vals2)
-        picking.set_to_be_invoiced()
-        self.picking_move_state(picking)
-        self.assertEqual(picking.state, "done")
-        invoice = self.create_invoice_wizard(picking)
-        self.assertEqual(picking.invoice_state, "invoiced")
-        self.assertEqual(invoice.partner_id, self.partner)
-        self.assertIn(invoice, picking.invoice_ids)
-        self.assertIn(picking, invoice.picking_ids)
-        products = invoice.invoice_line_ids.mapped("product_id")
-        self.assertEqual(len(invoice.invoice_line_ids), 2)
-        self.assertIn(self.product_test_1, products)
-        self.assertIn(self.product_test_2, products)
-        nb_invoice_after = self.invoice_model.search_count([])
-        self.assertEqual(nb_invoice_before, nb_invoice_after - len(invoice))
+        self.partner_stock_1.write({"type": "invoice"})
+        picking = self.picking_out_2
+        self._set_done_picking(picking)
+        self.invoice_pickings(picking)
 
-    def test_picking_invoicing_by_product2(self):
+    def test_08_picking_invoicing_by_product2(self):
         """
         Test the invoice generation grouped by partner/product with 2
         picking and 2 moves per picking.
@@ -595,66 +182,25 @@ class TestPickingInvoicing(TestPickingInvoicingCommon):
         lines (and qty 2)
         :return:
         """
-        nb_invoice_before = self.invoice_model.search_count([])
-        self.partner.write({"type": "invoice"})
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.partner.id,
-                "picking_type_id": self.pick_type_out.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-            }
-        )
-        move_vals = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 1,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        self.move_model.create(move_vals)
+        nb_invoice_before = self.env["account.move"].search_count([])
+        picking = self.picking_out_2
         picking2 = picking.copy()
-        move_vals2 = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking2.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 1,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        self.move_model.create(move_vals2)
-        picking.set_to_be_invoiced()
-        self.picking_move_state(picking)
-        picking2.set_to_be_invoiced()
-        self.picking_move_state(picking2)
-        self.assertEqual(picking.state, "done")
-        self.assertEqual(picking2.state, "done")
+        self._set_done_picking(picking)
+        self._set_done_picking(picking2)
         pickings = picking | picking2
-        invoice = self.create_invoice_wizard(pickings)
-        self.assertEqual(len(invoice), 1)
-        self.assertEqual(picking.invoice_state, "invoiced")
-        self.assertEqual(picking2.invoice_state, "invoiced")
-        self.assertEqual(invoice.partner_id, self.partner)
-        self.assertIn(invoice, picking.invoice_ids)
-        self.assertIn(invoice, picking2.invoice_ids)
-        self.assertIn(picking, invoice.picking_ids)
-        self.assertIn(picking2, invoice.picking_ids)
-        products = invoice.invoice_line_ids.mapped("product_id")
-        self.assertIn(self.product_test_1, products)
+        invoice = create_with_form_inv_onshipping(self.env, pickings)
+        self.check_invoice_created(pickings, invoice)
         for inv_line in invoice.invoice_line_ids:
-            # qty = 3 because 1 move + duplicate one + 1 new
-            self.assertAlmostEqual(inv_line.quantity, 3)
-            self.assertTrue(inv_line.tax_ids, "Error to map Sale Tax in invoice.line.")
+            self.assertAlmostEqual(inv_line.quantity, 2)
         # Now test behaviour if the invoice is delete
         invoice.unlink()
         for picking in pickings:
             self.assertEqual(picking.invoice_state, "2binvoiced")
-        nb_invoice_after = self.invoice_model.search_count([])
+        nb_invoice_after = self.env["account.move"].search_count([])
         # Should be equals because we delete the invoice
         self.assertEqual(nb_invoice_before, nb_invoice_after)
 
-    def test_picking_invoicing_by_product3(self):
+    def test_09_picking_invoicing_by_product3(self):
         """
         Test the invoice generation grouped by partner/product with 2
         picking and 2 moves per picking.
@@ -662,100 +208,33 @@ class TestPickingInvoicing(TestPickingInvoicingCommon):
         with 2 lines (and qty 1)
         :return:
         """
-        nb_invoice_before = self.invoice_model.search_count([])
-        self.partner.write({"type": "invoice"})
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.partner.id,
-                "picking_type_id": self.pick_type_out.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-            }
-        )
-        move_vals = {
-            "product_id": self.product_test_1.id,
-            "picking_id": picking.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 1,
-            "product_uom": self.product_test_1.uom_id.id,
-        }
-        self.move_model.create(move_vals)
-        picking2 = picking.copy({"partner_id": self.partner3.id})
-        move_vals2 = {
-            "product_id": self.product_test_2.id,
-            "picking_id": picking2.id,
-            "location_dest_id": self.customers_location.id,
-            "location_id": self.stock_location.id,
-            "product_uom_qty": 1,
-            "product_uom": self.product_test_2.uom_id.id,
-        }
-        self.move_model.create(move_vals2)
-        picking.set_to_be_invoiced()
-        self.picking_move_state(picking)
+        # Check the case without PriceList
+        self.env["product.pricelist"].search([]).unlink()
 
-        picking2.set_to_be_invoiced()
-        self.picking_move_state(picking2)
-        self.assertEqual(picking.state, "done")
-        self.assertEqual(picking2.state, "done")
-        pickings = picking | picking2
-        invoices = self.create_invoice_wizard(pickings)
+        picking_1 = self.picking_out_2
+        picking_2 = picking_1.copy({"partner_id": self.partner_stock_2.id})
+        self._set_done_picking(picking_1)
+        self._set_done_picking(picking_2)
 
+        invoices = self.invoice_pickings(picking_1 | picking_2)
         self.assertEqual(len(invoices), 2)
-        self.assertEqual(picking.invoice_state, "invoiced")
-        self.assertEqual(picking2.invoice_state, "invoiced")
-        self.assertIn(self.partner, invoices.mapped("partner_id"))
-        self.assertIn(self.partner3, invoices.mapped("partner_id"))
         for invoice in invoices:
             self.assertEqual(len(invoice.picking_ids), 1)
             picking = invoice.picking_ids
-            self.assertIn(invoice, picking.invoice_ids)
-            for inv_line in invoice.invoice_line_ids:
-                self.assertAlmostEqual(inv_line.quantity, 1)
-                self.assertTrue(
-                    inv_line.tax_ids,
-                    "Error to map Sale Tax in invoice.line.",
-                )
             # Test the behaviour when the invoice is cancelled
             # The picking invoice_status should be updated
             invoice.button_cancel()
             self.assertEqual(picking.invoice_state, "2binvoiced")
-        nb_invoice_after = self.invoice_model.search_count([])
-        self.assertEqual(nb_invoice_before, nb_invoice_after - len(invoices))
 
-    def test_0_counting_2binvoiced(self):
+    def test_10_return_customer_picking(self):
         """
-        Check method counting 2binvoice used in kanban view
+        Test Return Customer Picking and Invoice created, and the Return
+        Picking created with 'No invoicing', which must not be informed as
+        'to be invoiced'.
         """
-        self.assertEqual(1, self.pick_type_in.count_picking_2binvoiced)
-
-    def test_return_customer_picking(self):
-        """
-        Test Return Customer Picking and Invoice created.
-        """
-        picking = self.picking_model.create(
-            {
-                "partner_id": self.partner.id,
-                "picking_type_id": self.pick_type_out.id,
-                "invoice_state": "2binvoiced",
-                "origin": "stock_picking_invoicing demo",
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-            }
-        )
-        self.move_model.create(
-            {
-                "product_id": self.product_price_test.id,
-                "picking_id": picking.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-                "product_uom_qty": 1,
-                "product_uom": self.env.ref("uom.product_uom_unit").id,
-            }
-        )
-        self.picking_move_state(picking)
-        self.assertEqual(picking.state, "done")
-        invoice = self.create_invoice_wizard(picking)
+        picking = self.picking_out_1
+        self._set_done_picking(picking)
+        invoice = create_with_form_inv_onshipping(self.env, picking)
         # Confirm Invoice
         invoice.action_post()
         self.assertEqual(invoice.state, "posted", "Invoice should be in state Posted")
@@ -765,15 +244,17 @@ class TestPickingInvoicing(TestPickingInvoicingCommon):
         )
 
         # Return Picking
-        picking_devolution = self.return_picking_wizard(picking)
+        picking_devolution = create_with_form_return_picking(self.env, picking)
 
         self.assertEqual(picking_devolution.invoice_state, "2binvoiced")
         for line in picking_devolution.move_ids:
             self.assertEqual(line.invoice_state, "2binvoiced")
 
         self.picking_move_state(picking_devolution)
-        self.assertEqual(picking_devolution.state, "done", "Change state fail.")
-        invoice_devolution = self.create_invoice_wizard(picking_devolution)
+        invoice_devolution = create_with_form_inv_onshipping(
+            self.env, picking_devolution
+        )
+        self.check_invoice_created(picking_devolution, invoice_devolution)
         # Confirm Return Invoice
         invoice_devolution.action_post()
         self.assertEqual(
@@ -786,42 +267,58 @@ class TestPickingInvoicing(TestPickingInvoicingCommon):
             "Invoice Type should be Out Refund",
         )
 
-    def test_return_supplier_picking(self):
+        # Return Picking with 'No invoicing': the Return Picking must not be
+        # informed as 'to be invoiced'
+        picking_devolution_no_invoicing = create_with_form_return_picking(
+            self.env, picking, invoice_state="none"
+        )
+        self.assertEqual(picking_devolution_no_invoicing.invoice_state, "none")
+        for move in picking_devolution_no_invoicing.move_ids:
+            self.assertEqual(move.invoice_state, "none")
+
+    def test_11_return_supplier_picking(self):
         """
         Test Return Supplier Picking and Invoice created.
         """
-        picking = self.picking_model.create(
+        picking = self.picking_in_1
+        self._set_done_picking(picking)
+
+        date_done = fields.Date.to_date(picking.date_done)
+        self.product_storable_1.write(
             {
-                "partner_id": self.partner4.id,
-                "picking_type_id": self.pick_type_in.id,
-                "invoice_state": "2binvoiced",
-                "origin": "stock_picking_invoicing demo",
-                "location_id": self.suppliers_location.id,
-                "location_dest_id": self.stock_location.id,
-            }
-        )
-        self.move_model.create(
-            {
-                "product_id": self.product_price_test.id,
-                "picking_id": picking.id,
-                "location_id": self.suppliers_location.id,
-                "location_dest_id": self.stock_location.id,
-                "product_uom_qty": 1,
-                "product_uom": self.env.ref("uom.product_uom_unit").id,
-            }
-        )
-        self.picking_move_state(picking)
-        self.assertEqual(picking.state, "done")
-        invoice = self.create_invoice_wizard(picking)
-        for line in invoice.invoice_line_ids:
-            for seller in line.product_id.seller_ids:
-                if seller.partner_id == invoice.partner_id:
-                    self.assertEqual(
-                        seller.price,
-                        line.price_unit,
-                        "Product Price in invoice line should "
-                        "be the same of Seller Price.",
+                "seller_ids": [
+                    Command.create(
+                        {
+                            "partner_id": self.partner_stock_1,
+                            "min_qty": 1,
+                            "price": 150,
+                            # Validity dates around the picking date: the seller
+                            # price is searched with the `date_done` of the
+                            # picking, which is a Datetime, so it has to be
+                            # compared as a Date with these fields
+                            "date_start": date_done - timedelta(days=1),
+                            "date_end": date_done + timedelta(days=1),
+                        }
                     )
+                ]
+            }
+        )
+
+        invoice = create_with_form_inv_onshipping(self.env, picking)
+        for line in invoice.invoice_line_ids:
+            seller = line.product_id.seller_ids.filtered(
+                lambda seller: seller.partner_id == invoice.partner_id
+            )
+            self.assertEqual(
+                len(seller),
+                1,
+                "Supplier Info of the Invoice Partner was not found.",
+            )
+            self.assertEqual(
+                seller.price,
+                line.price_unit,
+                "Product Price in invoice line should be the same of Seller Price.",
+            )
         # Confirm Invoice
         invoice.action_post()
         self.assertEqual(invoice.state, "posted", "Invoice should be in state Posted")
@@ -831,16 +328,16 @@ class TestPickingInvoicing(TestPickingInvoicingCommon):
         )
 
         # Return Picking
-        picking_devolution = self.return_picking_wizard(picking)
+        picking_devolution = create_with_form_return_picking(self.env, picking)
 
         self.assertEqual(picking_devolution.invoice_state, "2binvoiced")
         for line in picking_devolution.move_ids:
             self.assertEqual(line.invoice_state, "2binvoiced")
 
         self.picking_move_state(picking_devolution)
-        self.assertEqual(picking_devolution.state, "done", "Change state fail.")
-
-        invoice_devolution = self.create_invoice_wizard(picking_devolution)
+        invoice_devolution = create_with_form_inv_onshipping(
+            self.env, picking_devolution
+        )
         # Confirm Return Invoice
         invoice_devolution.action_post()
         self.assertEqual(
@@ -853,70 +350,249 @@ class TestPickingInvoicing(TestPickingInvoicingCommon):
             "Invoice Type should be In Refund",
         )
 
-    def test_get_price_from_pricelist(self):
-        """Test get Price from PriceList."""
-        self.partner.write(
-            {"type": "invoice", "property_product_pricelist": self.price_list.id}
-        )
-        picking = self.picking_model.create(
+    def test_12_get_price_from_pricelist(self):
+        """Test get Price from PriceList.
+
+        The Price Unit comes from the PriceList of the Partner, including the
+        case of a PriceList rule with a fixed price of 0.0: the 0 informed by
+        the PriceList must be kept on the Invoice Line, it must not fall back
+        to another price (see `_simulate_invoice_line_onchange`).
+        """
+        pricelist = self.env["product.pricelist"].create(
             {
-                "partner_id": self.partner.id,
-                "picking_type_id": self.pick_type_out.id,
-                "invoice_state": "2binvoiced",
-                "origin": "stock_picking_invoicing demo",
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
+                "name": "PriceList - stock_picking_invoicing",
+                "item_ids": [
+                    Command.create(
+                        {
+                            "compute_price": "fixed",
+                            "fixed_price": 1234.0,
+                            "applied_on": "0_product_variant",
+                            "product_id": self.product_storable_1.id,
+                        }
+                    ),
+                ],
             }
         )
-        self.move_model.create(
-            {
-                "product_id": self.product_price_test.id,
-                "product_uom_qty": 1,
-                "picking_id": picking.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-                "product_uom": self.product_price_test.uom_id.id,
-            }
-        )
-        self.picking_move_state(picking)
-        self.assertEqual(picking.state, "done")
-        invoice = self.create_invoice_wizard(picking)
+
+        picking = self.picking_out_1
+        picking.partner_id.property_product_pricelist = pricelist
+
+        self._set_done_picking(picking)
+        invoice = self.invoice_pickings(picking)
         self.assertEqual(picking.invoice_state, "invoiced")
         for inv_line in invoice.invoice_line_ids:
-            if inv_line.product_id == self.product_price_test:
+            if inv_line.product_id == self.product_storable_1:
                 self.assertEqual(
                     inv_line.price_unit,
                     1234.0,
                     "Error to get sale Price from Price List.",
                 )
 
-    def test_picking_extra_vals(self):
-        """Test Picking Extra Vals"""
-        picking = self.picking_model.create(
+        # Same case with a PriceList rule of 0: the 0 Price Unit must be kept
+        # on the Invoice Line
+        price_list_zero = self.env["product.pricelist"].create(
             {
-                "partner_id": self.partner.id,
-                "picking_type_id": self.pick_type_out.id,
-                "invoice_state": "2binvoiced",
-                "origin": "stock_picking_invoicing demo",
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
+                "name": "PriceList 0",
+                "item_ids": [
+                    Command.create(
+                        {
+                            "compute_price": "fixed",
+                            "fixed_price": 0.0,
+                            "applied_on": "0_product_variant",
+                            "product_id": self.product_storable_1.id,
+                        }
+                    ),
+                ],
             }
         )
-        self.move_model.create(
+        picking_zero = create_with_form_stock_picking(
+            self.env,
             {
-                "product_id": self.product_test_1.id,
-                "product_uom_qty": 1,
-                "picking_id": picking.id,
-                "location_id": self.stock_location.id,
-                "location_dest_id": self.customers_location.id,
-                "product_uom": self.product_test_1.uom_id.id,
-            }
+                "partner_id": self.partner_stock_1,
+                "picking_type_id": self.picking_type_out,
+            },
+            [{"product_id": self.product_storable_1, "product_uom_qty": 1}],
+        )
+        picking_zero.partner_id.property_product_pricelist = price_list_zero
+        self._set_done_picking(picking_zero)
+        invoice_zero = self.invoice_pickings(picking_zero)
+        self.assertEqual(picking_zero.invoice_state, "invoiced")
+        self.assertEqual(0.0, invoice_zero.invoice_line_ids.price_unit)
+        self.assertEqual(0.0, invoice_zero.amount_total)
+
+    def test_13_picking_invoicing_group_by(self):
+        """The 2 Grouping options of the Wizard, with the same Pickings.
+
+        Grouping by Picking (default): one Invoice per Picking and one
+        Invoice Line for each Stock Move (the Moves are not grouped by
+        product). Grouping by Partner: one Invoice for all the Pickings of
+        the Partner, still with one Invoice Line for each Stock Move (unlike
+        the 'Partner/Product' grouping, the Moves of the same product are not
+        merged in a single Invoice Line).
+        """
+        picking = self.picking_out_2
+        picking2 = picking.copy()
+        for pick in (picking, picking2):
+            pick.set_to_be_invoiced()
+            self.picking_move_state(pick)
+        pickings = picking | picking2
+
+        invoices = self.invoice_pickings(pickings, group="picking")
+        self.assertEqual(len(invoices), 2)
+        for invoice in invoices:
+            self.assertEqual(len(invoice.picking_ids), 1)
+            # 2 Stock Moves, so 2 Invoice Lines (no grouping by product)
+            self.assertEqual(len(invoice.invoice_line_ids), 2)
+
+        # Deleting the Invoices puts the Pickings back as 'to be invoiced'
+        # (see the `unlink` override of `account.move`), so the same Pickings
+        # can be sent to the Wizard again with the other Grouping option
+        invoices.unlink()
+        for pick in pickings:
+            self.assertEqual(pick.invoice_state, "2binvoiced")
+
+        invoice = self.invoice_pickings(pickings, group="partner")
+        self.assertEqual(len(invoice), 1)
+        self.assertEqual(invoice.picking_ids, pickings)
+        # 2 Pickings with 2 Stock Moves each, so 4 Invoice Lines
+        self.assertEqual(len(invoice.invoice_line_ids), 4)
+
+    def test_14_picking_invoicing_other_company(self):
+        """Pickings of another Company can not be invoiced."""
+        other_company = self.branch
+        picking_type = self.env["stock.picking.type"].search(
+            [("company_id", "=", other_company.id), ("code", "=", "outgoing")],
+            limit=1,
+        )
+        picking = create_with_form_stock_picking(
+            self.env,
+            {"partner_id": self.partner_stock_1, "picking_type_id": picking_type},
+            [{"product_id": self.product_storable_1, "product_uom_qty": 1}],
+        )
+        self._set_done_picking(picking)
+        with self.assertRaises(exceptions.UserError) as e:
+            create_with_form_inv_onshipping(self.env, picking)
+        self.assertIn(
+            "All pickings are not related to your company!", e.exception.args[0]
+        )
+        self.assertFalse(picking.invoice_ids, "Invoice should not be created.")
+
+    def test_15_invoice_line_negative_quantity(self):
+        """Negative quantity on the Invoice Line: mixed directions, one Invoice.
+
+        The Invoice type is resolved ONCE per Wizard run, from the FIRST Picking
+        of the selection (`_get_invoice_type` reads `active_ids[0]`), and applied
+        to every Invoice; each Picking keeps the direction of its own Stock
+        Moves. Invoicing together Pickings of opposite directions (a delivery
+        and its return, a receipt and the return to the supplier), the Move that
+        goes against the Invoice type has its quantity negated by
+        `_get_invoice_line_values` (the sign rule by direction). Each block
+        exercises one of the 4 branches.
+
+        This is the real usage path: from the List view, select several Pickings
+        and use the "Create Draft Invoices" action (bound to stock.picking). The
+        ORDER matters: `active_ids[0]` is the FIRST Picking of the selection
+        (the Pickings are browsed in the given order, they are not sorted by id
+        again), so the Picking that decides the type is the first operand of the
+        union sent to the Wizard.
+        """
+        # line 446: out_invoice + Move coming from the Customer (Delivery Return)
+        delivery = self._set_done_picking(self.picking_out_1)
+        customer_return = self._create_done_return(delivery)
+        invoices = self.invoice_pickings(
+            delivery | customer_return, move_type="out_invoice"
+        )
+        self.assertEqual(1.0, self._invoice_line_of(invoices, delivery).quantity)
+        self.assertEqual(
+            -1.0, self._invoice_line_of(invoices, customer_return).quantity
         )
 
-        self._run_picking_onchanges(picking)
+        # line 448: out_refund + Move going to the Customer (Delivery)
+        # `picking_out_2` (2 Moves) is the Picking returned by the Wizard, it is
+        # not invoiced here, so its 2 Moves create no Invoice Line
+        other_delivery = self._set_done_picking(self.picking_out_2)
+        first_return = self._create_done_return(other_delivery)
+        compared_delivery = self._set_done_picking(self.picking_out_1.copy())
+        invoices = self.invoice_pickings(
+            first_return | compared_delivery, move_type="out_refund"
+        )
+        self.assertEqual(1.0, self._invoice_line_of(invoices, first_return).quantity)
+        self.assertEqual(
+            -1.0, self._invoice_line_of(invoices, compared_delivery).quantity
+        )
 
-        for line in picking.move_ids:
-            # Force Split
-            line.quantity = 10
+        # line 450: in_invoice + Move going to the Supplier (Return to Supplier)
+        receipt = self._set_done_picking(self.picking_in_1)
+        vendor_return = self._create_done_return(receipt)
+        invoices = self.invoice_pickings(
+            receipt | vendor_return, move_type="in_invoice"
+        )
+        self.assertEqual(1.0, self._invoice_line_of(invoices, receipt).quantity)
+        self.assertEqual(-1.0, self._invoice_line_of(invoices, vendor_return).quantity)
 
+        # line 452: in_refund + Move coming from the Supplier (Receipt)
+        other_receipt = self._set_done_picking(self.picking_in_1.copy())
+        first_vendor_return = self._create_done_return(other_receipt)
+        compared_receipt = self._set_done_picking(self.picking_in_1.copy())
+        invoices = self.invoice_pickings(
+            first_vendor_return | compared_receipt, move_type="in_refund"
+        )
+        self.assertEqual(
+            1.0, self._invoice_line_of(invoices, first_vendor_return).quantity
+        )
+        self.assertEqual(
+            -1.0, self._invoice_line_of(invoices, compared_receipt).quantity
+        )
+
+    @mute_logger("odoo.addons.auth_signup.models.res_users")
+    def test_16_picking_cancel_without_permission(self):
+        """User without the cancel group cannot cancel a picking with invoiced moves."""
+        picking = self.picking_out_1
+        picking.set_to_be_invoiced()
+        self.picking_move_state(picking, "confirmed")
+        create_with_form_inv_onshipping(self.env, picking)
+        regular_user = new_test_user(
+            self.env,
+            login="regular_user_no_cancel_perm",
+            groups="stock.group_stock_user,account.group_account_invoice",
+        )
+        with self.assertRaises(UserError):
+            picking.with_user(regular_user).action_cancel()
+        self.assertNotEqual(picking.state, "cancel")
+
+    @mute_logger("odoo.addons.auth_signup.models.res_users")
+    def test_17_picking_cancel_with_permission(self):
+        """Stock Manager can cancel a picking with invoiced, non-done moves."""
+        picking = self.picking_out_1
+        picking.set_to_be_invoiced()
+        create_with_form_inv_onshipping(self.env, picking)
+        self.picking_move_state(picking, "confirmed")
+        self.assertNotEqual(picking.state, "done")
+        picking.with_user(self.env.user).action_cancel()
+        self.assertEqual(picking.state, "cancel")
+
+    def test_18_form_stock_picking(self):
+        """Test the Stock Picking and Stock Move forms (UI path).
+
+        The done quantity of every Move is set through the picking form (as an
+        user does in the web client) and then the picking is validated. It
+        keeps the Form path of the picking/move covered, since the
+        ``picking_move_state`` helper sets the done quantity directly on the
+        moves.
+        """
+        picking = self.picking_out_2
+        picking.action_confirm()
+        picking.action_assign()
+        with Form(picking) as picking_form:
+            # Every Move of the Picking has to be filled: a Move left with
+            # quantity 0 conflicts with its own demand and `button_validate`
+            # returns the backorder wizard, so the Picking is not validated
+            for index in range(len(picking.move_ids)):
+                with picking_form.move_ids.edit(index) as line:
+                    line.quantity = line.product_uom_qty
+            picking_form.save()
         picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        # Every Move of the Picking was done with its own demand, set through
+        # the Form
+        self.assertEqual(picking.move_ids.mapped("quantity"), [1.0, 1.0])
