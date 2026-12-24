@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="view_account_journal_form_inh_no_zero" model="ir.ui.view">
         <field name="name">view_account_journal_form_inh_no_zero</field>

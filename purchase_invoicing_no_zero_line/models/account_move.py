@@ -22,11 +22,13 @@ class AccountMove(models.Model):
             )
             rounding = 10 ** (-precision_digits)
             zero_lines = self.invoice_line_ids.filtered(
-                lambda x: float_is_zero(
-                    x.quantity,
-                    precision_rounding=x.product_uom_id.rounding or rounding,
+                lambda x: (
+                    float_is_zero(
+                        x.quantity,
+                        precision_rounding=x.product_uom_id.rounding or rounding,
+                    )
+                    and x.purchase_line_id.order_id == purchase
                 )
-                and x.purchase_line_id.order_id == purchase
             )
             self.invoice_line_ids -= zero_lines
         return res
