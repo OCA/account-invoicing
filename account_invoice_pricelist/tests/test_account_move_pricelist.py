@@ -455,3 +455,34 @@ class TestAccountMovePricelist(common.TransactionCase):
         self.invoice.invoice_line_ids[0].quantity = 0.0
         self.invoice.invoice_line_ids[0].quantity = 1.0
         self.assertEqual(self.invoice.invoice_line_ids[0].discount, 0)
+
+    def test_15_sale_order_line_keeps_price_unit(self):
+        product = self.product.product_variant_ids[:1]
+        product.invoice_policy = "order"
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "pricelist_id": self.sale_pricelist.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "name": product.name,
+                            "product_id": product.id,
+                            "product_uom_qty": 2.0,
+                            "product_uom_id": product.uom_id.id,
+                            "price_unit": 42.00,
+                        }
+                    )
+                ],
+            }
+        )
+        order.action_confirm()
+        invoice = order._create_invoices()
+        invoice.pricelist_id = self.sale_pricelist
+        invoice_line = invoice.invoice_line_ids[:1]
+        self.assertTrue(invoice_line.sale_line_ids)
+        self.assertEqual(invoice_line.price_unit, 42.00)
+        invoice_line.quantity = 3.0
+        self.assertEqual(invoice_line.price_unit, 42.00)
+        invoice_line.quantity = -2.0
+        self.assertEqual(invoice_line.price_unit, 42.00)
