@@ -1,6 +1,7 @@
 # Copyright 2024 Camptocamp SA
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
 
 from .common import Common
@@ -58,3 +59,20 @@ class TestAccessRights(Common):
         # with a user having only create access on the invoices models
         invoice_ids = orders.with_user(self.create_only_user)._create_invoices()
         self.assertTrue(bool(invoice_ids))
+
+    def test_partner_name_scheme_group(self):
+        """Customizing the section name of a partner needs the group"""
+        user = self.create_only_user
+        user.groups_id += self.env.ref("base.group_partner_manager")
+        partners = self.env["res.partner"].with_user(user)
+        vals = {"name": "Partner", "invoice_section_name_scheme": "object.name"}
+        with self.assertRaises(AccessError):
+            partners.create(vals)
+        partner = partners.create({"name": "Partner"})
+        with self.assertRaises(AccessError):
+            partner.write(vals)
+        user.groups_id += self.env.ref(
+            "account_invoice_section_sale_order.group_sale_order_invoice_section_name"
+        )
+        partner.write(vals)
+        self.assertEqual(partner.invoice_section_name_scheme, "object.name")
