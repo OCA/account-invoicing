@@ -122,8 +122,9 @@ class AccountMoveLine(models.Model):
 
     @api.depends("quantity")
     def _compute_price_unit(self):
-        res = super()._compute_price_unit()
-        for line in self:
+        lines = self.filtered(lambda line: not line.sale_line_ids)
+        res = super(AccountMoveLine, lines)._compute_price_unit()
+        for line in lines:
             line = line.with_company(line.company_id)
             if not line.move_id.pricelist_id:
                 continue
