@@ -1,0 +1,106 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_invoice_discount_display_amount
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 14:00+0000\n"
+"PO-Revision-Date: 2026-12-14 14:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_invoice_discount_display_amount
+#: model_terms:ir.ui.view,arch_db:account_invoice_discount_display_amount.invoice_discount_display_amount_document
+msgid "<strong>Discount</strong>"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model,name:account_invoice_discount_display_amount.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model,name:account_invoice_discount_display_amount.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model_terms:ir.ui.view,arch_db:account_invoice_discount_display_amount.invoice_discount_display_amount_document
+msgid "Discount"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_bank_statement_line__discount_subtotal
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move__discount_subtotal
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move_line__discount_subtotal
+msgid "Discount Subtotal"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_bank_statement_line__discount_total
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move__discount_total
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move_line__discount_total
+msgid "Discount Total"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move__id
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_res_company__id
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model,name:account_invoice_discount_display_amount.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model,name:account_invoice_discount_display_amount.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model_terms:ir.ui.view,arch_db:account_invoice_discount_display_amount.res_config_settings_view_form
+msgid ""
+"OFF: discount shown without tax, above the taxes. ON: discount shown with "
+"tax, after the total."
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_bank_statement_line__invoice_display_discount_with_tax
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move__invoice_display_discount_with_tax
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_res_company__invoice_display_discount_with_tax
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_res_config_settings__invoice_display_discount_with_tax
+msgid "Show the Invoice Discount with TAX"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_bank_statement_line__price_subtotal_no_discount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move__price_subtotal_no_discount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move_line__price_subtotal_no_discount
+#: model_terms:ir.ui.view,arch_db:account_invoice_discount_display_amount.invoice_discount_display_amount_document
+msgid "Subtotal Without Discount"
+msgstr ""
+
+#. module: account_invoice_discount_display_amount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_bank_statement_line__price_total_no_discount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move__price_total_no_discount
+#: model:ir.model.fields,field_description:account_invoice_discount_display_amount.field_account_move_line__price_total_no_discount
+msgid "Total Without Discount"
+msgstr ""

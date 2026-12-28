@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template
+        id="invoice_discount_display_amount_document"
+        inherit_id="account.report_invoice_document"
+    >
+        <xpath expr="//t[@t-call='account.document_tax_totals']" position="after">
+            <tr
+                t-if="display_discount and o.invoice_display_discount_with_tax"
+                class="border-black"
+            >
+                <td name="td_discount_total_label">
+                    <strong>Discount</strong>
+                </td>
+                <td name="td_discount_total" class="text-end">
+                    <span t-field="o.discount_total" />
+                </td>
+            </tr>
+        </xpath>
+        <xpath expr="//t[@t-call='account.document_tax_totals']" position="before">
+            <t t-if="not o.invoice_display_discount_with_tax and o.discount_subtotal">
+                <tr>
+                    <td
+                        name="td_subtotal_without_discount_label"
+                    >Subtotal Without Discount</td>
+                    <td name="td_subtotal_without_discount" class="text-end">
+                        <span t-field="o.price_subtotal_no_discount" />
+                    </td>
+                </tr>
+                <tr>
+                    <td name="td_discount_subtotal_label">Discount</td>
+                    <td name="td_discount_subtotal" class="text-end">
+                        <span t-field="o.discount_subtotal" />
+                    </td>
+                </tr>
+            </t>
+        </xpath>
+    </template>
+</odoo>
