@@ -1,9 +1,10 @@
 [project]
 name = "odoo-addons-oca-account-invoicing"
-version = "19.0.20261224.0"
+version = "19.0.20261228.0"
 dependencies = [
     "odoo-addon-account_billing==19.0.*",
     "odoo-addon-account_global_discount==19.0.*",
+    "odoo-addon-account_invoice_analytic_search==19.0.*",
     "odoo-addon-account_invoice_auto_send_by_email==19.0.*",
     "odoo-addon-account_invoice_check_total==19.0.*",
     "odoo-addon-account_invoice_clearing==19.0.*",
