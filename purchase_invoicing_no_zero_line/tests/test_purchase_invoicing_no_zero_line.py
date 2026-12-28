@@ -2,7 +2,8 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import Command, fields
-from odoo.tests.common import Form, TransactionCase
+from odoo.tests import Form
+from odoo.tests.common import TransactionCase
 
 
 class TestPurchaseInvoicingNoZeroLine(TransactionCase):
@@ -62,7 +63,6 @@ class TestPurchaseInvoicingNoZeroLine(TransactionCase):
                             "name": cls.product1.name,
                             "product_qty": 5,
                             "price_unit": 100,
-                            "product_uom": cls.product1.uom_id.id,
                             "date_planned": fields.Datetime.now(),
                         },
                     ),
@@ -74,7 +74,6 @@ class TestPurchaseInvoicingNoZeroLine(TransactionCase):
                             "name": cls.product2.name,
                             "product_qty": 5,
                             "price_unit": 100,
-                            "product_uom": cls.product2.uom_id.id,
                             "date_planned": fields.Datetime.now(),
                         },
                     ),

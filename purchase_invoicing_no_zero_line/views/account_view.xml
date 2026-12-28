@@ -6,10 +6,7 @@
         <field name="inherit_id" ref="account.view_account_journal_form" />
         <field name="arch" type="xml">
             <xpath expr="//field[@name='type']" position="after">
-                <field
-                    name="avoid_zero_lines"
-                    attrs="{'invisible': [('type', '!=', 'purchase')]}"
-                />
+                <field name="avoid_zero_lines" invisible="type != 'purchase'" />
             </xpath>
         </field>
     </record>
