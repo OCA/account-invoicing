@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import _, fields, models
+from odoo.exceptions import AccessError
 
 
 class InvoicePickingDateCheckWiz(models.TransientModel):
@@ -24,6 +25,13 @@ class InvoicePickingDateCheckWiz(models.TransientModel):
 
     def button_continue(self):
         self.ensure_one()
+        if not self.invoice_id._can_skip_picking_date_check():
+            raise AccessError(
+                _(
+                    "Only accounting managers can post an invoice whose accounting "
+                    "date does not match the stock move dates."
+                )
+            )
         return self.invoice_id.with_context(
             skip_account_invoice_check_picking_date=True
         ).action_post()
