@@ -3,7 +3,7 @@
 {
     "name": "Account Invoice Check Picking Date",
     "summary": "Check if date of pickings match with accounting date",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "development_status": "Production/Stable",
     "category": "Accounting",
     "website": "https://github.com/OCA/account-invoicing",
