@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 NICO SOLUTIONS - ENGINEERING & IT (https://www.nico-solutions.de)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form_qr_logo" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.qr.logo</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//setting[@id='qr_code_invoices']//field[@name='qr_code']"
+                position="after"
+            >
+                <div class="content-group" invisible="not qr_code">
+                    <div class="row mt8">
+                        <label
+                            class="col-lg-4"
+                            string="QR Code Logo"
+                            for="invoice_qr_code_logo_mode"
+                        />
+                        <field
+                            name="invoice_qr_code_logo_mode"
+                            invisible="not qr_code"
+                        />
+                    </div>
+                    <div
+                        class="row mt8"
+                        invisible="invoice_qr_code_logo_mode != 'custom'"
+                    >
+                        <label
+                            class="col-lg-4"
+                            string="Custom Logo"
+                            for="invoice_qr_code_custom_logo"
+                        />
+                        <field
+                            name="invoice_qr_code_custom_logo"
+                            widget="image"
+                            class="float-start o_avatar bg-view"
+                        />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

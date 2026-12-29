@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="base_document_layout_view_form_qr_logo" model="ir.ui.view">
+        <field name="name">base.document.layout.view.form.qr.logo</field>
+        <field name="model">base.document.layout</field>
+        <field name="inherit_id" ref="account.view_base_document_layout" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='qr_code']" position="after">
+                <field
+                    name="invoice_qr_code_logo_mode"
+                    string="QR Code Logo"
+                    invisible="not from_invoice"
+                />
+                <field
+                    name="invoice_qr_code_custom_logo"
+                    string="Custom Logo"
+                    widget="image"
+                    invisible="invoice_qr_code_logo_mode != 'custom' or not from_invoice"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
