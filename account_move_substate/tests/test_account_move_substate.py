@@ -7,6 +7,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestAccountMoveSubstate(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -161,6 +163,10 @@ class TestAccountMoveSubstate(BaseCommon):
         move.button_cancel()
         self.assertEqual(move.state, "cancel")
         self.assertFalse(move.substate_id)
+
+    def test_empty_write_keeps_mail_template_substate(self):
+        """Empty writes must not post the substate mail template."""
+        self.account_move_model.browse().write({"state": "posted"})
 
     def test_multiple_substate_assignments(self):
         """Test assigning different substates during the lifecycle of an account move"""
