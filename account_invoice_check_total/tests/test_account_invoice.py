@@ -1,9 +1,7 @@
 # Copyright 2016 Acsone SA/NV
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from datetime import date
-
-from odoo import Command
+from odoo import Command, fields
 from odoo.exceptions import ValidationError
 from odoo.tests import Form, TransactionCase
 
@@ -39,7 +37,7 @@ class TestAccountInvoice(TransactionCase):
             self.invoice.action_post()
         # Case 2 : correct check_total -> no Error
         self.invoice.check_total = 2.99
-        self.invoice.invoice_date = date.today()
+        self.invoice.invoice_date = fields.Date.today()
         self.invoice.action_post()
 
     def test_compute_total_display_difference(self):

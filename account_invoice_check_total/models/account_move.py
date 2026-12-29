@@ -16,6 +16,7 @@ class AccountMove(models.Model):
         string="Verification Total",
         readonly=True,
         copy=False,
+        store=True,
     )
     check_total_display_difference = fields.Monetary(
         string="Total Difference", compute="_compute_total_display_difference"
