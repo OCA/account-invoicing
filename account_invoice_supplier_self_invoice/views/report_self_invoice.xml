@@ -2,16 +2,13 @@
 <odoo>
     <!-- Self invoice layout view -->
     <template
-        id="external_layout_striped_self_invoice"
-        inherit_id="web.external_layout_striped"
+        id="external_layout_standard_self_invoice"
+        inherit_id="web.external_layout_standard"
         primary="True"
         priority="99"
     >
         <!-- HEADER -->
-        <xpath
-            expr="//div[contains(@t-attf-class,'header')]/div[hasclass('d-flex')]"
-            position="replace"
-        >
+        <xpath expr="//div[contains(@t-attf-class,'header')]/table" position="replace">
             <div class="d-flex">
                 <div>
                     <img
@@ -48,7 +45,7 @@
         </xpath>
         <!-- FOOTER -->
         <xpath
-            expr="//div[contains(@t-attf-class,'footer')]/div[hasclass('o_footer_content')]"
+            expr="//div[contains(@t-attf-class,'footer')]/t[@t-call='web.external_layout_footer_content']"
             position="replace"
         >
             <div class="o_footer_content border-top pt-2 text-center">
@@ -80,7 +77,7 @@
             <t t-if="company.external_report_layout_id">
                 <t
                     t-if="is_self_invoice"
-                    t-call="account_invoice_supplier_self_invoice.external_layout_striped_self_invoice"
+                    t-call="account_invoice_supplier_self_invoice.external_layout_standard_self_invoice"
                 >
                     <t t-out="0" />
                 </t>
@@ -93,7 +90,7 @@
             <t t-else="else">
                 <t
                     t-if="is_self_invoice"
-                    t-call="account_invoice_supplier_self_invoice.external_layout_striped_self_invoice"
+                    t-call="account_invoice_supplier_self_invoice.external_layout_standard_self_invoice"
                 >
                     <t t-out="0" />
                 </t>
@@ -111,10 +108,7 @@
         priority="99"
     >
         <!-- Address switcher -->
-        <xpath
-            expr="//t/div[@name='address_same_as_shipping']/t[@t-set='address']"
-            position="after"
-        >
+        <xpath expr="//t[@t-set='address']" position="after">
             <t t-if="o.set_self_invoice">
                 <t t-set="address">
                     <address
