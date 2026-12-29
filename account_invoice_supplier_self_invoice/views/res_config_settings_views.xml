@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <data>
     <record id="res_config_settings_view_form" model="ir.ui.view">
         <field name="name">res.config.settings.view.form.inherit.account</field>
@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="account.res_config_settings_view_form" />
         <field name="arch" type="xml">
             <xpath expr="//block[@id='account_vendor_bills']" position="inside">
-                <div class="col-12 col-lg-6 o_setting_box" id="self_billing">
+                <div id="self_billing" class="col-12 col-lg-6 o_setting_box">
                     <div class="o_setting_left_pane" />
                     <div class="o_setting_right_pane">
                         <label for="self_invoice_prefix" />

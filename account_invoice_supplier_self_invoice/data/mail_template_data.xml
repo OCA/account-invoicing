@@ -1,4 +1,4 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo noupdate="1">
     <record id="email_template_self_invoice" model="mail.template">
         <field name="name">Purchase Self-Bill Invoice: Send by email</field>

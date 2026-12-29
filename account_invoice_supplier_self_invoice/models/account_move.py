@@ -63,9 +63,11 @@ class AccountMove(models.Model):
     def _post(self, soft=True):
         # Set today for invoice date in self invoices
         self.filtered(
-            lambda inv: inv.is_purchase_document(include_receipts=False)
-            and inv.set_self_invoice
-            and not inv.invoice_date
+            lambda inv: (
+                inv.is_purchase_document(include_receipts=False)
+                and inv.set_self_invoice
+                and not inv.invoice_date
+            )
         ).invoice_date = fields.Date.today()
         res = super()._post(soft=soft)
         for invoice in self:

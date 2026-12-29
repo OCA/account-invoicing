@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <!-- Self invoice layout view -->
     <template
@@ -38,7 +38,7 @@
                         </li>
                         <li t-if="o.partner_id.vat">
                             <t
-                            t-esc="company.country_id.vat_label or 'Tax ID'"
+                            t-out="company.country_id.vat_label or 'Tax ID'"
                         >Tax ID</t>:
                             <span t-field="o.partner_id.vat" />
                         </li>
@@ -125,8 +125,8 @@
                     <div t-if="o.company_id.partner_id.vat">
                         <t
                         t-if="o.company_id.account_fiscal_country_id.vat_label"
-                        t-esc="o.company_id.account_fiscal_country_id.vat_label"
                         id="inv_tax_id_label"
+                        t-out="o.company_id.account_fiscal_country_id.vat_label"
                     />
                         <t t-else="">Tax ID</t>: <span
                         t-field="o.company_id.partner_id.vat"

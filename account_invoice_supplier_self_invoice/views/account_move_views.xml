@@ -4,7 +4,7 @@
         <field name="name">account.move.form</field>
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_move_form" />
-        <field name="priority">17</field>
+        <field name="priority" eval="17" />
         <field name="arch" type="xml">
             <xpath expr="//label[@for='ref']" position="before">
                 <field
